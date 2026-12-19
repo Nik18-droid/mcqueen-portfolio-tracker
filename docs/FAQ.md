@@ -24,5 +24,11 @@ After every buy or sell, or at least once a month. Prices update by themselves; 
 **Can an AI update it for me automatically?**
 Yes, if your AI has a Google Sheets connector. Give it AI_INSTRUCTIONS.md and your latest reports. It must use read-only access to brokers and must never trade.
 
+**Can the person who made this template see my investments?**
+No. Your copy is a new file in your own Google Drive, owned by you, with no link back. Nobody sees it unless you press Share.
+
+**Why Google Sheets and not a local Excel file?**
+Live prices. GOOGLEFINANCE updates prices and currency rates by itself, which only works in Google Sheets. A local file would mean typing every price by hand.
+
 **Is my data safe?**
-The sheet lives in your own Google Drive. Nothing in this kit sends data anywhere. Read docs/PRIVACY.md before sharing any report with an AI.
+The sheet lives in your own Google Drive, private by default. It has no scripts or add-ins, and its live formulas only fetch public data. Read docs/PRIVACY.md before sharing any report with an AI.

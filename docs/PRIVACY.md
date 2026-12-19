@@ -1,4 +1,11 @@
-# Privacy: what to delete before you share a report
+# Privacy
+
+## Who can see your tracker?
+**Only you.** Your copy is a Google Sheet in your own Google Drive, private by default. Copying or uploading the template creates a new file owned by you, with no link back to the original, so the repository owner can never see it. The sheet has no scripts, macros or add-ins. Its live formulas (GOOGLEFINANCE, IMPORTFEED) only fetch public prices, currency rates and headlines; your quantities and amounts are never sent anywhere. Check any file yourself with `python3 scripts/verify_file_safety.py <file.xlsx>`.
+
+The only time data can leave your hands is when **you** give a report to an AI or share the sheet. The rest of this page is about doing that safely.
+
+# What to delete before you share a report
 
 The tracker needs only: **what you own, how many, what you paid, and in which currency.** It never needs who you are.
 
