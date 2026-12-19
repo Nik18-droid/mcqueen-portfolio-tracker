@@ -1,0 +1,6 @@
+# Every change needs approval from the repo owner.
+# Extra care for the files people download and open.
+*                 @Nik18-droid
+/template/        @Nik18-droid
+/examples/        @Nik18-droid
+/scripts/         @Nik18-droid

@@ -15,8 +15,17 @@ Brokers adjust for splits, bonuses and corporate actions. Use the broker's numbe
 **The same stock is in two brokers.**
 Keep two rows (one per broker). The cap check adds them together by ticker.
 
-**Excel shows #NAME? errors.**
-GOOGLEFINANCE only works in Google Sheets. Upload the file to Google Drive and open it with Google Sheets.
+**Excel says "Repairs to Portfolio-Tracker-Template.xlsx" or "Removed Records: Formula from /xl/worksheets/sheet2.xml".**
+Expected, and harmless. McQueen is built for Google Sheets only. The Dashboard (sheet2) uses Google-only functions such as GOOGLEFINANCE, IMPORTFEED and ARRAY_CONSTRAIN. Excel does not know them, so it deletes those formulas and the Dashboard looks empty. Close Excel without saving, then upload the file to Google Drive and open it with Google Sheets (README, Step 1).
+
+**Excel or LibreOffice shows #NAME? errors or blank totals.**
+Same reason: the file only works in Google Sheets in a web browser.
+
+**The demo file looks empty or frozen.**
+The demo ships with fake holdings and a saved snapshot of every result, calculated by Google Sheets. Excel and LibreOffice show that frozen snapshot (old prices, nothing updates). Open it in Google Sheets and it comes alive with live prices within a minute. If an older copy looks empty, download it again.
+
+**Prices look a little old, or one stock shows no price.**
+Google Finance can lag by up to 20 minutes, and it does not cover every small or SME stock or any Indian mutual fund NAV. Type those prices in the manual_price column.
 
 **How often should I update?**
 After every buy or sell, or at least once a month. Prices update by themselves; only quantities and costs need a sync. Log each sync in 🧾 Sync Log.

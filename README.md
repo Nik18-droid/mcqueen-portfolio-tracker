@@ -22,7 +22,7 @@ https://github.com/user-attachments/assets/23604e9b-4a01-4854-a5d2-de3b517a1975
 ![Price](https://img.shields.io/badge/price-free%20forever-ff8c00)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
-[**▶️ Watch the 30s ad**](media/McQueen-Ad-30s.mp4) · [**⬇️ Download the template**](https://github.com/Nik18-droid/mcqueen-portfolio-tracker/raw/main/template/Portfolio-Tracker-Template.xlsx) · [**See the demo**](examples/Portfolio-Tracker-DEMO.xlsx) · [**Start in 10 minutes**](#-start-in-10-minutes) · [**The Privacy Promise**](#-the-privacy-promise)
+[**▶️ Watch the 30s ad**](media/McQueen-Ad-30s.mp4) · [**⬇️ Download the template (for Google Sheets)**](https://github.com/Nik18-droid/mcqueen-portfolio-tracker/raw/main/template/Portfolio-Tracker-Template.xlsx) · [**See the demo**](examples/Portfolio-Tracker-DEMO.xlsx) · [**Start in 10 minutes**](#-start-in-10-minutes) · [**The Privacy Promise**](#-the-privacy-promise)
 
 </div>
 
@@ -121,12 +121,25 @@ Built to be filled and read by **any AI**. Drop in your broker reports, paste on
 
 ## 🚀 Start in 10 minutes
 
-**Step 1. Get your private copy (Google Sheets)**
-- Download [`Portfolio-Tracker-Template.xlsx`](template/Portfolio-Tracker-Template.xlsx).
-- Google Drive > New > File upload > right-click the file > Open with > Google Sheets > File > Save as Google Sheets.
-- File > Settings > Time zone: your city.
+> [!IMPORTANT]
+> **McQueen is a Google Sheets tracker. It does not work in Microsoft Excel, LibreOffice or Numbers.**
+> The `.xlsx` file is only the delivery box. You open it in **Google Sheets in your web browser**, and that is where the live prices, totals and guardrails come to life.
 
-> **Google Sheets only.** Live prices use the `GOOGLEFINANCE` function, which works only in Google Sheets. Excel and LibreOffice can open the file but cannot refresh prices.
+**Step 0. See it working first (2 minutes, optional)**
+- Download the [demo file](examples/Portfolio-Tracker-DEMO.xlsx). It is filled with **fake** holdings and a saved snapshot of the results, so you can see a finished dashboard. (Desktop apps show only this frozen snapshot.)
+- Open it in Google Sheets the same way as Step 1. Within a minute the snapshot turns into live prices.
+
+**Step 1. Get your private copy in Google Sheets**
+1. Download [`Portfolio-Tracker-Template.xlsx`](template/Portfolio-Tracker-Template.xlsx). **Do not double-click it.**
+2. Open [drive.google.com](https://drive.google.com) in your browser (computer recommended), signed in to **your own** Google account.
+3. Click **New > File upload** and choose the file you downloaded.
+4. Right-click the uploaded file > **Open with > Google Sheets**.
+5. In the sheet, click **File > Save as Google Sheets**. This creates your private, live copy. You can delete the uploaded `.xlsx` afterwards.
+6. **File > Settings > Time zone:** pick your city.
+7. Open the 📊 Dashboard tab. Price cells show *Loading...* for a few seconds, then fill in by themselves.
+
+> [!WARNING]
+> **Opened it in Excel by mistake?** Excel shows *"We found a problem with some content"* or *"Removed Records: Formula from /xl/worksheets/sheet2.xml"*. Your computer is safe and the file is not broken: Excel simply does not understand Google-only functions (`GOOGLEFINANCE`, `IMPORTFEED`, `ARRAY_CONSTRAIN`), so it deletes them and the Dashboard stays empty. Close Excel **without saving** and follow Step 1 instead.
 
 **Step 2. Download your holdings report** from each broker. Clicks for every broker: [`docs/brokers/`](docs/brokers/README.md).
 💡 Pro move: one **CAS** statement from NSDL or CDSL lists every demat account and fund you own ([guide](docs/brokers/india/cas-all-brokers.md)).
@@ -196,7 +209,8 @@ The fastest way to help thousands of investors is a **broker guide** or a **colu
 
 ## ⚠️ Honest limits
 
-- Google Sheets only for live prices.
+- Google Sheets only. Excel, LibreOffice and Numbers cannot run it (Excel shows a repair warning and empties the Dashboard).
+- Google Finance prices can lag by up to 20 minutes, and a few small or SME stocks have no Google price: use the `manual_price` column for those.
 - Google Finance can lag up to 20 minutes and does not price Indian mutual funds, most bonds or unlisted shares (type those in Manual price).
 - Broker menus change. Every guide shows when it was checked and links the broker's help page.
 

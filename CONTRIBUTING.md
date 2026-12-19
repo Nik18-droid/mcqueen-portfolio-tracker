@@ -14,6 +14,7 @@ Add it (lower case, no punctuation) to `SYNONYMS` in `scripts/normalize_holdings
 
 ## Change the template
 Edit `scripts/build_template.py`, run `python3 scripts/build_template.py` and `python3 scripts/build_template.py --sample`, and test the result in Google Sheets.
+The demo in `examples/` is a **Google Sheets snapshot**, so desktop apps can show its results: after `--sample`, upload the file to Google Drive, open it with Google Sheets, wait for prices, then File > Download > Microsoft Excel, and commit that file. Run `python3 scripts/verify_file_safety.py` on it first.
 
 ## Style
 Plain English, short sentences, no em or en dashes. No investment tips in the docs.
