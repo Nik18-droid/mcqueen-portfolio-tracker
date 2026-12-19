@@ -30,8 +30,17 @@ Google Finance can lag by up to 20 minutes, and it does not cover every small or
 **How often should I update?**
 After every buy or sell, or at least once a month. Prices update by themselves; only quantities and costs need a sync. Log each sync in 🧾 Sync Log.
 
+**How does the AI get my data into the sheet?**
+Two ways (README, "Start in 10 minutes"). Path A: attach the template and your reports to any AI chat; it fills the file and gives it back; you upload it to Google Drive and open it with Google Sheets. Path B: connect Google Sheets (a connector or an MCP server) to your AI; it writes straight into your live sheet, and you can keep asking it to sync, check and analyse. Both use the prompts in AI_INSTRUCTIONS.md.
+
+**Which path should I pick?**
+Path A if you are new or just want it set up once. Path B if you want an AI co-pilot you talk to every month. You can start with A and move to B any time: your Google Sheet is the same.
+
 **Can an AI update it for me automatically?**
-Yes, if your AI has a Google Sheets connector. Give it AI_INSTRUCTIONS.md and your latest reports. It must use read-only access to brokers and must never trade.
+Yes, with Path B. Your AI edits the live sheet through a Google Sheets connector or MCP server. It must use read-only access to any broker, show you changes before writing, and never trade.
+
+**Is Path B safe?**
+A Google connector lets your AI see your Google Drive, so use an AI you trust. McQueen's AI rules forbid it from sharing your sheet, exporting it, reading other files you did not name, or placing any order.
 
 **Can the person who made this template see my investments?**
 No. Your copy is a new file in your own Google Drive, owned by you, with no link back. Nobody sees it unless you press Share.

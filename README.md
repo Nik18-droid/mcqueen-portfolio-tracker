@@ -121,37 +121,70 @@ Built to be filled and read by **any AI**. Drop in your broker reports, paste on
 
 > [!IMPORTANT]
 > **McQueen is a Google Sheets tracker. It does not work in Microsoft Excel, LibreOffice or Numbers.**
-> The `.xlsx` file is only the delivery box. You open it in **Google Sheets in your web browser**, and that is where the live prices, totals and guardrails come to life.
+> The `.xlsx` file is only the delivery box. Your tracker lives in **Google Sheets in your web browser**, and that is where the live prices, totals and guardrails come to life.
 
-**Step 0. See it working first (2 minutes, optional)**
-- Download the [demo file](examples/Portfolio-Tracker-DEMO.xlsx). It is filled with **fake** holdings and a saved snapshot of the results, so you can see a finished dashboard. (Desktop apps show only this frozen snapshot.)
-- Open it in Google Sheets the same way as Step 1. Within a minute the snapshot turns into live prices.
+### How McQueen works, in one picture
 
-**Step 1. Get your private copy in Google Sheets**
-1. Download [`Portfolio-Tracker-Template.xlsx`](template/Portfolio-Tracker-Template.xlsx). **Do not double-click it.**
-2. Open [drive.google.com](https://drive.google.com) in your browser (computer recommended), signed in to **your own** Google account.
-3. Click **New > File upload** and choose the file you downloaded.
-4. Right-click the uploaded file > **Open with > Google Sheets**.
-5. In the sheet, click **File > Save as Google Sheets**. This creates your private, live copy. You can delete the uploaded `.xlsx` afterwards.
+```
+ Your broker reports ──►  AI fills McQueen  ──►  Google Sheets (your Drive)  ──►  Live dashboard, every day
+ (Groww, Zerodha, CAS,      with YOUR rows        private, only you can see       prices update by themselves
+  INDmoney, Vested...)
+```
+
+You never type your portfolio by hand. **An AI reads your broker reports and fills the tracker for you.** There are two ways to do that. Pick one:
+
+| | 📁 **Path A: AI fills the file** | 🔌 **Path B: AI works inside your live sheet** |
+|---|---|---|
+| **In short** | The AI fills the `.xlsx`, you upload it to Google Drive | Your AI connects to Google Sheets and edits your tracker directly |
+| **Best for** | First-timers, one-off setup, any AI | Power users who want an AI co-pilot every month |
+| **Your AI needs** | File upload (ChatGPT, Claude, Gemini all have it) | A Google Sheets connector or a Google Sheets MCP server |
+| **Ongoing updates** | Repeat Path A, or paste new rows yourself | Just ask: *"sync my new trades"*, *"run a health check"* |
+| **Setup time** | About 10 minutes | About 15 minutes once, then seconds |
+
+### Before you start (both paths)
+
+1. **Download your holdings report** from each broker. Exact clicks for every broker: [`docs/brokers/`](docs/brokers/README.md).
+   💡 Pro move: one **CAS** statement from NSDL or CDSL lists every demat account and fund you own ([guide](docs/brokers/india/cas-all-brokers.md)).
+2. **Clean the reports.** Delete PAN, client ID and account numbers ([what to remove](docs/PRIVACY.md)). The AI never needs them.
+3. **Optional, 2 minutes:** see a finished tracker first. Upload the [demo file](examples/Portfolio-Tracker-DEMO.xlsx) to Google Drive and open it with Google Sheets (fake holdings, real live prices).
+
+### 📁 Path A: AI fills the file, then you open it in Google Sheets
+
+1. **Download** [`Portfolio-Tracker-Template.xlsx`](template/Portfolio-Tracker-Template.xlsx). Do not open it in Excel.
+2. **Open your AI chat** (ChatGPT, Claude, Gemini...). Attach the **template**, your **cleaned reports** and [`AI_INSTRUCTIONS.md`](AI_INSTRUCTIONS.md).
+3. **Paste the "Path A" prompt** from [`AI_INSTRUCTIONS.md`](AI_INSTRUCTIONS.md#0-copy-paste-prompts-for-the-person). The AI checks your reports, fills the 📥 Holdings and 💵 Cash tabs, runs the safety checks, and **gives you back a filled file**, for example `McQueen-MyPortfolio.xlsx`.
+4. **Upload that filled file to Google Drive:** go to [drive.google.com](https://drive.google.com) (your own account) > **New > File upload**.
+5. **Right-click it > Open with > Google Sheets**, then **File > Save as Google Sheets**. This is your private, live tracker. Delete the uploaded `.xlsx` afterwards.
 6. **File > Settings > Time zone:** pick your city.
-7. Open the 📊 Dashboard tab. Price cells show *Loading...* for a few seconds, then fill in by themselves.
+7. Open 📊 **Dashboard**. Prices load in a few seconds. The ✅ Data Checks panel should be all 🟢, and your total should match your apps within about 1%.
+
+From now on, just **open the Google Sheet whenever you want**: prices move by themselves. After you buy or sell, update the rows (repeat Path A with fresh reports, or switch to Path B).
+
+> If your AI cannot send files back, it gives you a CSV block instead. Upload the **empty** template to Google Sheets (steps 4 to 6), then paste the CSV into cell **B6** of 📥 Holdings (**Data > Split text to columns** if it lands in one column).
+
+### 🔌 Path B: connect your AI to your live Google Sheet (the co-pilot way)
+
+This is how McQueen was built and is used day to day: the AI reads and edits the live sheet for you.
+
+1. **Put the empty template in Google Sheets:** upload [`Portfolio-Tracker-Template.xlsx`](template/Portfolio-Tracker-Template.xlsx) to [drive.google.com](https://drive.google.com) > right-click > **Open with > Google Sheets** > **File > Save as Google Sheets**. Set **File > Settings > Time zone**.
+2. **Connect Google Sheets to your AI.** In your AI app's connector or integrations settings, add **Google Sheets** or **Google Drive**. AIs that support MCP (Claude and others) can also use a Google Sheets MCP server. Sign in with the same Google account that owns the tracker.
+3. **Start a chat**, attach your cleaned reports, and paste the **"Path B" prompt** from [`AI_INSTRUCTIONS.md`](AI_INSTRUCTIONS.md#0-copy-paste-prompts-for-the-person), with your sheet's link. The AI writes your rows straight into the sheet, reads the Dashboard back and shows you the checks.
+4. **Keep using it.** Ask in plain words, any time:
+   - *"Here is my new Groww report. Sync my holdings and log it in the Sync Log."*
+   - *"Run a portfolio health check from my Dashboard."*
+   - *"Am I over my 30% theme cap? What should I trim first?"*
+   - *"Run the 11 Safe Gates on this stock before I buy."*
+   - *"Log this decision in my Decision Journal."*
+
+> 🔒 **Path B privacy:** a Google connector lets your AI see your Google Drive, so use an AI you trust and keep the tracker in your own account. McQueen's rules stop the AI from sharing the sheet, sending your data anywhere, or ever placing a trade. If you also connect a broker, connect it **read-only**: you always trade by hand.
+
+### ✍️ No AI? Two more ways
+
+- 🧪 **Offline script:** `python3 scripts/normalize_holdings.py --broker Zerodha --market India holdings.xlsx` turns a report into rows you paste at **B6** of 📥 Holdings.
+- ✍️ **By hand:** one row per stock per broker, white columns only.
 
 > [!WARNING]
-> **Opened it in Excel by mistake?** Excel shows *"We found a problem with some content"* or *"Removed Records: Formula from /xl/worksheets/sheet2.xml"*. Your computer is safe and the file is not broken: Excel simply does not understand Google-only functions (`GOOGLEFINANCE`, `IMPORTFEED`, `ARRAY_CONSTRAIN`), so it deletes them and the Dashboard stays empty. Close Excel **without saving** and follow Step 1 instead.
-
-**Step 2. Download your holdings report** from each broker. Clicks for every broker: [`docs/brokers/`](docs/brokers/README.md).
-💡 Pro move: one **CAS** statement from NSDL or CDSL lists every demat account and fund you own ([guide](docs/brokers/india/cas-all-brokers.md)).
-
-**Step 3. Clean it.** Delete PAN, client ID and account numbers ([what to remove](docs/PRIVACY.md)).
-
-**Step 4. Fill it, your way:**
-- 🤖 **AI:** attach the cleaned reports, paste the prompt from [`AI_INSTRUCTIONS.md`](AI_INSTRUCTIONS.md), and paste the result into 📥 Holdings.
-- 🧪 **Offline:** `python3 scripts/normalize_holdings.py --broker Zerodha --market India holdings.xlsx`
-- ✍️ **By hand:** one row per stock per broker.
-
-**Step 5. Go green.** The ✅ Data Checks panel on the Dashboard should be all 🟢, and your total should match your apps within about 1%.
-
-From then on, prices move by themselves. You only re-sync after you buy or sell.
+> **Opened the file in Excel by mistake?** Excel shows *"We found a problem with some content"* or *"Removed Records: Formula from /xl/worksheets/sheet2.xml"*. Your computer is safe and the file is not broken: Excel simply does not understand Google-only functions (`GOOGLEFINANCE`, `IMPORTFEED`, `ARRAY_CONSTRAIN`), so it deletes them and the Dashboard stays empty. Close Excel **without saving** and open the file in Google Sheets instead.
 
 ---
 
@@ -168,7 +201,7 @@ From then on, prices move by themselves. You only re-sync after you buy or sell.
 
 Read in this order:
 1. The 📜 Read Me First tab in the sheet.
-2. [`AI_INSTRUCTIONS.md`](AI_INSTRUCTIONS.md): reports to rows, the checks to run, and the safety rules.
+2. [`AI_INSTRUCTIONS.md`](AI_INSTRUCTIONS.md): the two paths (fill the `.xlsx` file, or work in the live sheet through a Google Sheets connector or MCP), reports to rows, the checks to run, and the safety rules.
 3. [`docs/DATA_SCHEMA.md`](docs/DATA_SCHEMA.md): every column and its allowed values.
 4. [`skills/portfolio-gates/SKILL.md`](skills/portfolio-gates/SKILL.md): the full analysis method. [How to load it into each AI](skills/README.md).
 
