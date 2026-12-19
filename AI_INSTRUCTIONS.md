@@ -11,7 +11,7 @@ Paste this into any AI chat, then attach your reports:
 
 ```
 You are my portfolio data assistant. Follow AI_INSTRUCTIONS.md from the
-Aladdin-X Portfolio Tracker repo exactly (I have attached it, or read it at
+McQueen Portfolio Tracker repo exactly (I have attached it, or read it at
 <repo URL>/blob/main/AI_INSTRUCTIONS.md).
 
 Attached: my holdings reports from [Broker 1], [Broker 2] ... and my cash balances.

@@ -1,10 +1,10 @@
 ---
 name: portfolio-gates
-description: Portfolio Tracker analysis method for India (NSE/BSE) and US stocks, ETFs, mutual funds and IPOs, built for the Aladdin-X Portfolio Tracker Google Sheet. Use on any stock, IPO, sector, portfolio, rebalance, market-news or "should I buy / sell / hold" question. Four modes: Portfolio Health Check (concentration, theme risk, cash, guardrails, rebalance plan), 11 sequential Safe Gates for any single stock or IPO, Holding Review for positions already owned, and a whole-market Radar for quality stocks near 52-week lows. Read-only on every broker: never places, changes or cancels an order.
+description: Portfolio Tracker analysis method for India (NSE/BSE) and US stocks, ETFs, mutual funds and IPOs, built for the McQueen Portfolio Tracker Google Sheet. Use on any stock, IPO, sector, portfolio, rebalance, market-news or "should I buy / sell / hold" question. Four modes: Portfolio Health Check (concentration, theme risk, cash, guardrails, rebalance plan), 11 sequential Safe Gates for any single stock or IPO, Holding Review for positions already owned, and a whole-market Radar for quality stocks near 52-week lows. Read-only on every broker: never places, changes or cancels an order.
 ---
 
-# PORTFOLIO GATES v1.0 (Aladdin-X method, open edition)
-Markets: India + US | Works with any AI model | Companion to the Aladdin-X Portfolio Tracker sheet
+# PORTFOLIO GATES v1.0 (McQueen method, open edition)
+Markets: India + US | Works with any AI model | Companion to the McQueen Portfolio Tracker sheet
 
 ## READ ORDER (before any work)
 1. The "📜 Read Me First" tab in the tracker sheet. It is the rulebook in plain words. If it and this skill ever disagree, the stricter rule wins, and tell the user about the gap.

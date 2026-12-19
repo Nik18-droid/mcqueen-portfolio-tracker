@@ -1,14 +1,14 @@
-# Aladdin-X Portfolio Tracker
+# McQueen Portfolio Tracker
 
-**One live Google Sheet for all your India and US investments, across every broker, that any AI can fill from your own broker reports.**
+**Track all your Indian investments, plus your US portfolio if you invest through Indian sub-brokers (INDmoney, Vested and others), in one live Google Sheet that any AI can fill from your own broker reports.**
 
 Free. Open source. No logins shared, no app to install, no data leaves your hands unless you choose.
 
 ```
 Your broker reports ──► AI (or the offline script) ──► 📥 Holdings tab ──► 📊 live Dashboard
- Groww, Zerodha, Angel One,        ChatGPT, Claude,          one row per stock        total wealth in ₹ or $,
+ Groww, Zerodha, Angel One,        ChatGPT, Claude,          one row per stock        total wealth in ₹,
  Upstox, ICICI Direct, Dhan,       Gemini, Copilot...        per broker               risk guardrails, news,
- INDmoney, Vested, IBKR, Schwab                                                       decision journal
+ INDmoney, Vested (US stocks)                                                         decision journal
 ```
 
 ---

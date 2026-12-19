@@ -18,12 +18,13 @@ Last checked: December 2026. Apps change menus often: if a step is wrong, open a
 | Dhan | Holding summary | CSV or XLSX | Yes | ✅ | [dhan.md](india/dhan.md) |
 | Mutual funds (any platform) | CAS from CAMS / KFintech / MFCentral | PDF | Cost value, yes | ✅ | [mutual-funds.md](india/mutual-funds.md) |
 
-## US (from India, the UK or the US)
+## US stocks through Indian sub-brokers (the main use case)
 
 | Platform | Report | Format | Has cost? | Confidence | Guide |
 |---|---|---|---|---|---|
 | INDmoney (US stocks) | Reports in Tax / Other reports | PDF / XLSX | Yes | 🟡 | [indmoney.md](us/indmoney.md) |
 | Vested | Account statement + transactions | PDF | Yes | ✅ | [vested.md](us/vested.md) |
+| *Also works: direct global brokers* | | | | | |
 | Interactive Brokers | Activity statement or Flex Query (Open Positions) | CSV | Yes | ✅ | [interactive-brokers.md](us/interactive-brokers.md) |
 | Charles Schwab | Positions export | CSV | Yes | ✅ | [schwab.md](us/schwab.md) |
 | Fidelity | Positions download | CSV | Yes | 🟡 | [fidelity.md](us/fidelity.md) |

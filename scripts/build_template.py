@@ -77,12 +77,12 @@ wb = Workbook()
 # ================================================================ READ ME
 rm = wb.active
 rm.title = "📜 Read Me First"
-title(rm, "📜 READ ME FIRST: Portfolio Tracker + Safe Gates",
+title(rm, "📜 READ ME FIRST: McQueen Portfolio Tracker",
       "Every person and every AI reads this tab before touching anything else. Full guide: README.md and AI_INSTRUCTIONS.md in the GitHub repo.", 3)
 widths(rm, {"B": 6, "C": 34, "D": 110})
 lines = [
     ("A.", "WHAT THIS IS", ""),
-    ("A1", "Purpose", "One live tracker for all your India and US investments, across every broker, in one currency."),
+    ("A1", "Purpose", "One live tracker for all your Indian investments, plus US stocks bought through Indian sub-brokers (INDmoney, Vested and others), in one currency."),
     ("A2", "You type", "Only the WHITE columns: the 📥 Holdings tab, the 💵 Cash tab and the ⚙️ Settings tab. Grey columns are formulas. Never type in them."),
     ("A3", "Live data", "Prices, 52-week range, day change and currency rates come from GOOGLEFINANCE. Works in Google Sheets only. Prices can lag by up to 20 minutes."),
     ("A4", "Not covered by live prices", "Indian mutual funds, unlisted shares, bonds, FDs, crypto on some exchanges. Type the price in the 'Manual price' column."),
