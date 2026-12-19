@@ -2,6 +2,15 @@
 
 # 🏁 McQueen Portfolio Tracker
 
+
+https://github.com/user-attachments/assets/23604e9b-4a01-4854-a5d2-de3b517a1975
+
+
+
+
+
+
+
 ### Your whole portfolio. One private sheet. Zero leaks.
 
 **Every Indian stock, fund and ETF, plus your US stocks bought through Indian sub-brokers, live in one Google Sheet that only you can see.**
