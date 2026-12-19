@@ -1,0 +1,12 @@
+# Never commit real portfolio data
+holdings_import.csv
+*.pdf
+private/
+my-*/
+reports/
+*.xlsx
+!template/*.xlsx
+!examples/*.xlsx
+!tests/fixtures/*.xlsx
+__pycache__/
+.DS_Store

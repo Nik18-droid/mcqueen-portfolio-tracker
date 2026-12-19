@@ -1,0 +1,8 @@
+broker,market,asset_type,ticker,exchange,name,quantity,avg_cost,currency,sector,theme,manual_price,first_buy_date,isin,notes
+DemoBroker-IN,India,Stock,HDFCBANK,NSE,HDFC Bank,10,1650,INR,Financials,Indian banks,,2025-06-10,,fake demo row
+DemoBroker-IN,India,Stock,TCS,NSE,Tata Consultancy Services,5,3400,INR,Technology,IT services,,2026-03-02,,fake demo row
+DemoBroker-IN,India,Gold/Silver,GOLDBEES,NSE,Nippon India Gold BeES,40,62,INR,Commodities,Gold,,2025-11-20,,fake demo row
+DemoBroker-IN,India,Mutual fund,PPFAS-FLEXI,OTHER,Parag Parikh Flexi Cap (Direct),120.5,78.2,INR,Diversified,Core,92.4,2024-08-01,,MF: NAV typed manually
+DemoBroker-US,US,Stock,MSFT,NASDAQ,Microsoft,0.4,410,USD,Technology,Cloud and AI software,,2026-01-15,,fake demo row
+DemoBroker-US,US,ETF,VOO,NYSEARCA,Vanguard S&P 500 ETF,0.3,520,USD,Diversified,Core,,2026-02-01,,fake demo row
+DemoBroker-US,US,Stock,KO,NYSE,Coca-Cola,1.2,62,USD,Consumer staples,Defensive,,2025-09-09,,fake demo row
