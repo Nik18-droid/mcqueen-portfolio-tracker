@@ -13,7 +13,7 @@
 ![Price](https://img.shields.io/badge/price-free%20forever-ff8c00)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
-[**⬇️ Download the template**](https://github.com/Nik18-droid/mcqueen-portfolio-tracker/raw/main/template/Portfolio-Tracker-Template.xlsx) · [**See the demo**](examples/Portfolio-Tracker-DEMO.xlsx) · [**Start in 10 minutes**](#-start-in-10-minutes) · [**The Privacy Promise**](#-the-privacy-promise)
+[**▶️ Watch the 30s ad**](media/McQueen-Ad-30s.mp4) · [**⬇️ Download the template**](https://github.com/Nik18-droid/mcqueen-portfolio-tracker/raw/main/template/Portfolio-Tracker-Template.xlsx) · [**See the demo**](examples/Portfolio-Tracker-DEMO.xlsx) · [**Start in 10 minutes**](#-start-in-10-minutes) · [**The Privacy Promise**](#-the-privacy-promise)
 
 </div>
 

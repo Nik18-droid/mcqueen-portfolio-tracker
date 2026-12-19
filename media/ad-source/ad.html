@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#07070f}
+body{font-family:"Inter","Noto Color Emoji",sans-serif;color:#fff}
+.disp{font-family:"Inter Display","Inter","Noto Color Emoji",sans-serif}
+#stage{position:absolute;inset:0;overflow:hidden}
+#bg{position:absolute;inset:0;background:radial-gradient(1200px 900px at 50% 40%,#1a1036 0%,#07070f 70%)}
+.blob{position:absolute;width:900px;height:900px;border-radius:50%;filter:blur(140px);opacity:.55}
+.scene{position:absolute;inset:0;opacity:0}
+.cap{position:absolute;left:70px;right:70px;top:170px;text-align:center;font-weight:800;font-size:86px;line-height:1.08;letter-spacing:-2px}
+.cap .w{display:inline-block;opacity:0;margin:0 8px}
+.hl{background:linear-gradient(90deg,#b388ff,#ff7ad9);-webkit-background-clip:text;color:transparent}
+.hlg{background:linear-gradient(90deg,#4ade80,#22d3ee);-webkit-background-clip:text;color:transparent}
+.hlr{background:linear-gradient(90deg,#ff6b6b,#ffb86b);-webkit-background-clip:text;color:transparent}
+.phone{position:absolute;left:50%;top:600px;width:620px;height:1260px;margin-left:-310px;border-radius:96px;background:#111;
+  box-shadow:0 0 0 14px #2a2a33,0 0 0 16px #444,0 60px 160px rgba(120,60,255,.35);overflow:hidden}
+.screen{position:absolute;inset:18px;border-radius:80px;overflow:hidden;background:#0d0d18}
+.island{position:absolute;top:22px;left:50%;width:190px;height:54px;margin-left:-95px;background:#000;border-radius:30px;z-index:20}
+.status{position:absolute;top:34px;left:56px;right:56px;display:flex;justify-content:space-between;font-weight:700;font-size:26px;z-index:19}
+/* home */
+.wall{position:absolute;inset:0;background:linear-gradient(160deg,#3b1d73,#141432 60%,#0b2a3a)}
+.grid{position:absolute;top:170px;left:44px;right:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:46px 30px}
+.app{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:24px;font-weight:600}
+.icon{width:132px;height:132px;border-radius:34px;display:flex;align-items:center;justify-content:center;font-size:66px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.badge{position:absolute;top:-12px;right:-12px;min-width:46px;height:46px;border-radius:23px;background:#ff3b30;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 10px;transform:scale(0)}
+.notif{position:absolute;left:24px;right:24px;height:118px;border-radius:34px;background:rgba(40,40,58,.92);backdrop-filter:blur(10px);display:flex;align-items:center;gap:20px;padding:0 24px;font-size:25px;opacity:0}
+.notif .ni{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:36px;flex:none}
+.notif b{display:block;font-size:25px}
+.notif span{color:#c9c9d6}
+/* chat */
+.chathead{position:absolute;top:96px;left:0;right:0;height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-bottom:1px solid #222;background:#101018;font-size:26px;gap:6px}
+.avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444);display:flex;align-items:center;justify-content:center;font-size:36px}
+.bub{position:absolute;max-width:430px;padding:22px 30px;border-radius:40px;font-size:32px;line-height:1.25;opacity:0}
+.bub.l{left:34px;background:#26262e;border-bottom-left-radius:12px}
+.bub.r{right:34px;background:#0a84ff;border-bottom-right-radius:12px}
+.typing{position:absolute;left:34px;padding:22px 30px;border-radius:40px;background:#26262e;opacity:0;display:flex;gap:10px}
+.typing i{width:16px;height:16px;border-radius:50%;background:#8e8e99;display:block}
+/* headline */
+.breaking{position:absolute;left:80px;right:80px;top:520px;border-radius:36px;background:#c1121f;padding:40px 44px;box-shadow:0 30px 90px rgba(255,0,40,.45)}
+.breaking .tag{display:inline-block;background:#fff;color:#c1121f;font-weight:900;font-size:30px;padding:8px 18px;border-radius:12px;letter-spacing:2px}
+.breaking .t{font-weight:800;font-size:62px;line-height:1.1;margin-top:20px;letter-spacing:-1px}
+.hrow{position:absolute;left:110px;right:110px;height:150px;border-radius:32px;background:#15151f;border:2px solid #2a2a3a;display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+.hrow .n{font-size:44px;font-weight:800}
+.hrow .s{font-size:26px;color:#9a9aae;margin-top:4px}
+.hrow .p{font-size:46px;font-weight:800;color:#4ade80}
+/* logo */
+.logo{position:absolute;left:0;right:0;top:640px;text-align:center}
+.logo .flag{font-size:170px}
+.logo .name{font-weight:900;font-size:180px;letter-spacing:-6px;line-height:1}
+.logo .sub{font-weight:600;font-size:60px;color:#cbb8ff;margin-top:18px;letter-spacing:6px;text-transform:uppercase}
+.logo .tagl{font-weight:700;font-size:56px;margin-top:70px}
+.ring{position:absolute;left:50%;top:900px;width:200px;height:200px;margin:-100px;border-radius:50%;border:10px solid #b388ff}
+/* dashboard */
+.dash{position:absolute;inset:0;background:#0d0d18;padding:120px 40px 0}
+.dlabel{font-size:26px;color:#9a9aae;font-weight:600;letter-spacing:1px}
+.dtotal{font-size:92px;font-weight:900;letter-spacing:-3px;margin-top:6px}
+.dpl{font-size:32px;font-weight:700;color:#4ade80;margin-top:4px}
+.live{display:inline-flex;align-items:center;gap:10px;background:#0f2a1a;color:#4ade80;font-weight:800;font-size:24px;padding:8px 18px;border-radius:20px;margin-left:16px;vertical-align:middle}
+.live i{width:14px;height:14px;border-radius:50%;background:#4ade80;display:block}
+.donutwrap{display:flex;align-items:center;gap:34px;margin-top:40px}
+.donut{width:250px;height:250px;border-radius:50%;position:relative}
+.donut:after{content:"";position:absolute;inset:44px;border-radius:50%;background:#0d0d18}
+.leg{font-size:30px;font-weight:700;line-height:1.9}
+.leg i{display:inline-block;width:22px;height:22px;border-radius:6px;margin-right:12px;vertical-align:middle}
+.tick{display:flex;justify-content:space-between;align-items:center;height:104px;border-bottom:1px solid #1f1f2c;font-size:32px;font-weight:700}
+.tick small{display:block;color:#8a8a9e;font-size:22px;font-weight:600}
+.tick .pr{text-align:right}
+.chip{display:inline-block;padding:4px 14px;border-radius:14px;font-size:24px;margin-top:4px}
+/* radar */
+.panel{position:absolute;left:70px;right:70px;top:560px;border-radius:44px;background:#12121d;border:2px solid #262638;padding:50px 50px 40px}
+.ptitle{font-size:44px;font-weight:800;margin-bottom:34px}
+.bar{position:relative;height:96px;margin-bottom:26px}
+.bar .lab{position:absolute;left:0;top:0;font-size:30px;font-weight:700}
+.bar .track{position:absolute;left:0;right:0;top:44px;height:40px;border-radius:20px;background:#1e1e2e}
+.bar .fill{position:absolute;left:0;top:44px;height:40px;border-radius:20px}
+.bar .pct{position:absolute;right:0;top:0;font-size:30px;font-weight:800}
+.capline{position:absolute;top:120px;bottom:30px;width:0;border-left:5px dashed #ffb86b}
+.capl{position:absolute;font-size:24px;font-weight:800;color:#ffb86b}
+.gr{position:absolute;left:70px;right:70px;height:104px;border-radius:30px;display:flex;align-items:center;padding:0 34px;font-size:36px;font-weight:700;opacity:0}
+/* ai */
+.file{position:absolute;left:60px;width:440px;height:110px;border-radius:26px;background:#1d2b1f;border:2px solid #2f5c39;display:flex;align-items:center;gap:20px;padding:0 24px;font-size:28px;font-weight:700;opacity:0}
+.sheet{position:absolute;left:40px;right:40px;top:960px;border-radius:24px;overflow:hidden;border:2px solid #26263a;opacity:0}
+.srow{display:grid;grid-template-columns:1.2fr 1.6fr .8fr 1fr;height:84px;align-items:center;padding:0 18px;font-size:30px;font-weight:600;border-bottom:1px solid #222234;background:#13131d}
+.srow.h{background:#2a1a4a;font-weight:800;color:#d9c9ff}
+/* compare */
+.col{position:absolute;top:700px;width:300px;height:720px;border-radius:40px;background:#13131d;border:2px solid #2a2a3a;padding:40px 26px;text-align:center}
+.col h3{font-size:36px;font-weight:800;margin-bottom:40px;line-height:1.15}
+.col p{font-size:32px;font-weight:600;margin-bottom:34px;line-height:1.25;opacity:0}
+.col.win{border:4px solid #b388ff;background:linear-gradient(180deg,#24124a,#13131d);box-shadow:0 30px 120px rgba(150,90,255,.45)}
+/* lock */
+.lockwrap{position:absolute;left:50%;top:560px;width:360px;height:440px;margin-left:-180px}
+.shackle{position:absolute;left:70px;width:220px;height:260px;border:40px solid #cbb8ff;border-bottom:none;border-radius:120px 120px 0 0}
+.lbody{position:absolute;left:0;right:0;bottom:0;height:260px;border-radius:50px;background:linear-gradient(160deg,#8a4fff,#5b2a86);box-shadow:0 30px 120px rgba(140,80,255,.6);display:flex;align-items:center;justify-content:center}
+.key{width:56px;height:56px;border-radius:50%;background:#1a0d33;position:relative}
+.key:after{content:"";position:absolute;left:18px;top:40px;width:20px;height:50px;border-radius:6px;background:#1a0d33}
+.pline{position:absolute;left:110px;right:80px;font-size:46px;font-weight:700;opacity:0;display:flex;gap:24px;align-items:center}
+.pline .ck{width:66px;height:66px;border-radius:50%;background:#16a34a;display:flex;align-items:center;justify-content:center;font-size:40px;flex:none}
+/* cta */
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;font-size:170px;letter-spacing:-5px;opacity:0}
+.url{position:absolute;left:60px;right:60px;top:1430px;text-align:center;font-size:40px;font-weight:700;padding:28px;border-radius:30px;background:#16162a;border:2px solid #3b2a6a;opacity:0}
+.slogan{position:absolute;left:0;right:0;top:1600px;text-align:center;font-size:58px;font-weight:800;opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#vign{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+#wm{position:absolute;bottom:60px;left:0;right:0;text-align:center;font-size:26px;color:rgba(255,255,255,.35);font-weight:700;letter-spacing:3px}
+</style></head>
+<body><div id="stage">
+<div id="bg"></div>
+<div class="blob" id="b1" style="background:#6d28d9"></div>
+<div class="blob" id="b2" style="background:#db2777"></div>
+<div class="blob" id="b3" style="background:#0891b2"></div>
+
+<!-- S1 apps -->
+<div class="scene" id="s1">
+  <div class="cap disp" data-cap>Your money is in <span class="hlr">5 apps.</span></div>
+  <div class="phone"><div class="screen"><div class="wall"></div>
+    <div class="island"></div><div class="status"><span>9:41</span><span>📶 🔋</span></div>
+    <div class="grid">
+      <div class="app"><div class="icon" style="background:linear-gradient(135deg,#22c55e,#15803d)">📈<div class="badge">3</div></div>Stocks</div>
+      <div class="app"><div class="icon" style="background:linear-gradient(135deg,#3b82f6,#1e3a8a)">🏦<div class="badge">1</div></div>Old Demat</div>
+      <div class="app"><div class="icon" style="background:linear-gradient(135deg,#f59e0b,#b45309)">💰<div class="badge">2</div></div>Mutual Funds</div>
+      <div class="app"><div class="icon" style="background:linear-gradient(135deg,#ef4444,#7f1d1d)">🇺🇸<div class="badge">4</div></div>US Stocks</div>
+      <div class="app"><div class="icon" style="background:linear-gradient(135deg,#a855f7,#581c87)">🪙<div class="badge">1</div></div>Gold</div>
+      <div class="app"><div class="icon" style="background:linear-gradient(135deg,#64748b,#1e293b)">📊</div>Spreadsheet</div>
+    </div>
+    <div class="notif" id="n1" style="top:820px"><div class="ni" style="background:#16a34a">📈</div><div><b>Stocks</b><span>Your portfolio is down ₹2,340 today</span></div></div>
+    <div class="notif" id="n2" style="top:960px"><div class="ni" style="background:#dc2626">🇺🇸</div><div><b>US Stocks</b><span>Prices in $. Rupee value unknown</span></div></div>
+  </div></div>
+</div>
+
+<!-- S2 chat -->
+<div class="scene" id="s2">
+  <div class="cap disp" data-cap>None of them shows <span class="hl">the full picture.</span></div>
+  <div class="phone"><div class="screen" style="background:#000">
+    <div class="island"></div><div class="status"><span>9:42</span><span>📶 🔋</span></div>
+    <div class="chathead"><div class="avatar">😎</div><span>Rahul</span></div>
+    <div class="bub l" id="c1" style="top:280px">Bro, how much is your portfolio worth?</div>
+    <div class="bub r" id="c2" style="top:450px">Hold on, checking 5 apps 😩</div>
+    <div class="bub l" id="c3" style="top:600px">In rupees? With your US stocks?</div>
+    <div class="bub r" id="c4" style="top:770px">No idea 🤷</div>
+    <div class="typing" id="ty"><i></i><i></i><i></i></div>
+  </div></div>
+</div>
+
+<!-- S3 headline -->
+<div class="scene" id="s3">
+  <div class="cap disp" data-cap>Your risk hides in <span class="hlr">one headline.</span></div>
+  <div class="breaking" id="brk"><span class="tag">⚡ BREAKING</span><div class="t">AI chip stocks fall 8% in one day</div></div>
+  <div class="hrow" id="h1" style="top:960px"><div><div class="n">NVDA</div><div class="s">in App 1</div></div><div class="p">+0.0%</div></div>
+  <div class="hrow" id="h2" style="top:1140px"><div><div class="n">TSM</div><div class="s">in App 2</div></div><div class="p">+0.0%</div></div>
+  <div class="hrow" id="h3" style="top:1320px"><div><div class="n">MU</div><div class="s">in App 3</div></div><div class="p">+0.0%</div></div>
+  <div class="cap disp" id="s3b" style="top:1530px;font-size:56px;opacity:0">"Diversified" across 3 apps.<br><span class="hlr">Really one bet.</span></div>
+</div>
+
+<!-- S4 logo -->
+<div class="scene" id="s4">
+  <div class="ring" id="ring"></div>
+  <div class="logo">
+    <div class="flag" id="lf">🏁</div>
+    <div class="name disp" id="ln">McQueen</div>
+    <div class="sub" id="ls">Portfolio Tracker</div>
+    <div class="tagl" id="lt">One private sheet. <span class="hl">Every investment.</span></div>
+  </div>
+</div>
+
+<!-- S5 dashboard -->
+<div class="scene" id="s5">
+  <div class="cap disp" data-cap>Every broker. Live prices. <span class="hlg">In ₹.</span></div>
+  <div class="phone"><div class="screen"><div class="dash">
+    <div class="island"></div>
+    <div class="dlabel">TOTAL WEALTH · ALL BROKERS<span class="live"><i id="lv"></i>LIVE</span></div>
+    <div class="dtotal disp" id="tot">₹0</div>
+    <div class="dpl" id="pl">▲ ₹0 today</div>
+    <div class="donutwrap"><div class="donut" id="donut"></div>
+      <div class="leg"><div><i style="background:#8a4fff"></i>India 58%</div><div><i style="background:#22d3ee"></i>US 31%</div><div><i style="background:#f59e0b"></i>Cash 11%</div></div></div>
+    <div style="margin-top:40px">
+      <div class="tick" id="t1"><div>HDFCBANK<small>Broker A · NSE</small></div><div class="pr"><span>₹1,712.40</span><br><span class="chip" style="background:#0f2a1a;color:#4ade80">▲ 1.2%</span></div></div>
+      <div class="tick" id="t2"><div>TCS<small>Broker B · NSE</small></div><div class="pr"><span>₹3,486.10</span><br><span class="chip" style="background:#2a0f12;color:#ff6b6b">▼ 0.4%</span></div></div>
+      <div class="tick" id="t3"><div>MSFT<small>US app · in ₹</small></div><div class="pr"><span>₹41,775</span><br><span class="chip" style="background:#0f2a1a;color:#4ade80">▲ 2.9%</span></div></div>
+      <div class="tick" id="t4"><div>Flexi Cap Fund<small>MF app · NAV</small></div><div class="pr"><span>₹92.40</span><br><span class="chip" style="background:#0f2a1a;color:#4ade80">▲ 0.6%</span></div></div>
+    </div>
+  </div></div></div>
+</div>
+
+<!-- S6 radar -->
+<div class="scene" id="s6">
+  <div class="cap disp" data-cap>It catches the risk <span class="hlr">other apps hide.</span></div>
+  <div class="panel">
+    <div class="ptitle">🧭 Theme Radar</div>
+    <div class="bar"><div class="lab">🤖 AI chips</div><div class="pct" id="p1">0%</div><div class="track"></div><div class="fill" id="f1" style="background:linear-gradient(90deg,#ff6b6b,#ff3b30)"></div></div>
+    <div class="bar"><div class="lab">🏦 Indian banks</div><div class="pct" id="p2">0%</div><div class="track"></div><div class="fill" id="f2" style="background:#8a4fff"></div></div>
+    <div class="bar"><div class="lab">📦 Core index</div><div class="pct" id="p3">0%</div><div class="track"></div><div class="fill" id="f3" style="background:#22d3ee"></div></div>
+    <div class="bar"><div class="lab">🪙 Gold</div><div class="pct" id="p4">0%</div><div class="track"></div><div class="fill" id="f4" style="background:#f59e0b"></div></div>
+    <div class="capline" id="cl"></div>
+  </div>
+  <div class="gr" id="g1" style="top:1300px;background:#3a0d12;border:3px solid #ff3b30">🔴&nbsp; AI chips over the 30% theme cap</div>
+  <div class="gr" id="g2" style="top:1430px;background:#0f2a1a;border:3px solid #22c55e">🟢&nbsp; Cash buffer OK</div>
+  <div class="gr" id="g3" style="top:1560px;background:#33240a;border:3px solid #f59e0b">🟠&nbsp; Stock cap: trim NVDA</div>
+</div>
+
+<!-- S7 ai -->
+<div class="scene" id="s7">
+  <div class="cap disp" data-cap>Any AI fills it from <span class="hl">your own reports.</span></div>
+  <div class="file" id="fa" style="top:560px">📄 broker_A_holdings.xlsx</div>
+  <div class="file" id="fb" style="top:560px;left:540px">📄 US_app_statement.csv</div>
+  <div class="bub l" id="ai" style="top:690px;left:60px;max-width:900px;background:#1f1640;border:2px solid #5b3aa8;font-size:34px">🤖 Found 14 holdings across 3 brokers. Personal IDs removed. <b>All checks passed ✅</b></div>
+  <div class="sheet" id="sh">
+    <div class="srow h"><span>Broker</span><span>Holding</span><span>Qty</span><span>Value ₹</span></div>
+    <div class="srow" id="r1"><span>Broker A</span><span>HDFCBANK</span><span>10</span><span>17,124</span></div>
+    <div class="srow" id="r2"><span>Broker B</span><span>TCS</span><span>5</span><span>17,430</span></div>
+    <div class="srow" id="r3"><span>US app</span><span>MSFT</span><span>0.4</span><span>16,710</span></div>
+    <div class="srow" id="r4"><span>US app</span><span>VOO</span><span>0.3</span><span>18,590</span></div>
+    <div class="srow" id="r5"><span>MF app</span><span>Flexi Cap</span><span>120.5</span><span>11,134</span></div>
+    <div class="srow" id="r6"><span>Broker A</span><span>GOLDBEES</span><span>40</span><span>4,101</span></div>
+  </div>
+</div>
+
+<!-- S8 compare -->
+<div class="scene" id="s8">
+  <div class="cap disp" data-cap>Not another app. <span class="hl">Better.</span></div>
+  <div class="col" id="k1" style="left:40px"><h3>📱 Broker apps</h3><p>❌ One broker only</p><p>❌ No US in ₹</p><p>❌ No risk rules</p></div>
+  <div class="col" id="k2" style="left:390px"><h3>🔗 Tracker apps</h3><p>❌ Want your logins</p><p>❌ Your data on their servers</p><p>❌ Their rules</p></div>
+  <div class="col win" id="k3" style="left:740px"><h3>🏁 McQueen</h3><p>✅ Every broker + US</p><p>✅ No logins ever</p><p>✅ Your rules, live</p></div>
+</div>
+
+<!-- S9 privacy -->
+<div class="scene" id="s9">
+  <div class="cap disp" data-cap>Only you can see it. <span class="hl">Not even us.</span></div>
+  <div class="lockwrap"><div class="shackle" id="shk"></div><div class="lbody"><div class="key"></div></div></div>
+  <div class="pline" id="q1" style="top:1150px"><div class="ck">✓</div>Lives in YOUR Google Drive</div>
+  <div class="pline" id="q2" style="top:1280px"><div class="ck">✓</div>No logins. No linking.</div>
+  <div class="pline" id="q3" style="top:1410px"><div class="ck">✓</div>No scripts. Zero leaks.</div>
+</div>
+
+<!-- S10 cta -->
+<div class="scene" id="s10">
+  <div class="big disp" id="w1" style="top:330px">Free.</div>
+  <div class="big disp hl" id="w2" style="top:540px">Private.</div>
+  <div class="big disp hlg" id="w3" style="top:750px">Live.</div>
+  <div class="logo" style="top:1030px"><div class="name disp" id="cn" style="font-size:120px;opacity:0">🏁 McQueen</div><div class="sub" id="cs" style="font-size:40px;opacity:0">Portfolio Tracker · Open source</div></div>
+  <div class="url" id="url">⭐ github.com/Nik18-droid/mcqueen-portfolio-tracker</div>
+  <div class="slogan" id="slo">See everything. <span class="hl">Share nothing.</span></div>
+</div>
+
+<div id="vign"></div>
+<div id="flash"></div>
+
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eb=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const p=(t,a,d)=>cl((t-a)/d);
+const S=[["s1",0,3],["s2",3,6],["s3",6,8.6],["s4",8.6,10.8],["s5",10.8,15],["s6",15,18.6],["s7",18.6,22],["s8",22,24.8],["s9",24.8,27.4],["s10",27.4,30.5]];
+function inr(n){n=Math.round(n);let s=String(n);let last=s.slice(-3),rest=s.slice(0,-3);if(rest)last=","+last;rest=rest.replace(/\B(?=(\d{2})+(?!\d))/g,",");return "₹"+rest+last}
+// split captions into words
+document.querySelectorAll("[data-cap]").forEach(c=>{
+  const walk=(node,out)=>{node.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{const s=document.createElement("span");s.className="w";s.textContent=w;out.push([s,null])})}else{n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{const s=document.createElement("span");s.className="w "+n.className;s.textContent=w;out.push([s,null])})}})};
+  const out=[];walk(c,out);c.innerHTML="";out.forEach(([s])=>c.appendChild(s));
+});
+function caps(sc,t0,t){document.querySelectorAll("#"+sc+" [data-cap] .w").forEach((w,i)=>{const k=eb(p(t,t0+0.1+i*0.07,0.35));w.style.opacity=cl(k*1.4);w.style.transform=`translateY(${(1-k)*60}px) scale(${0.85+0.15*k})`})}
+function show(el,o,tr){el.style.opacity=o;if(tr!==undefined)el.style.transform=tr}
+window.render=function(t){
+  // background blobs
+  $("b1").style.transform=`translate(${-200+Math.sin(t*.6)*160}px,${100+Math.cos(t*.5)*140}px)`;
+  $("b2").style.transform=`translate(${500+Math.cos(t*.45)*180}px,${900+Math.sin(t*.7)*160}px)`;
+  $("b3").style.transform=`translate(${300+Math.sin(t*.35+2)*220}px,${1400+Math.cos(t*.4)*120}px)`;
+  // scene envelopes with zoom transitions
+  for(const [id,a,b] of S){const el=$(id);const i=eo(p(t,a,0.35)),o=1-eo(p(t,b-0.3,0.3));
+    const vis=t>=a&&t<b+0.05?Math.min(i,o):0;el.style.opacity=vis;
+    const sc=(1.12-0.12*i)*(1-0.06*(1-o));el.style.transform=`scale(${sc})`;el.style.filter=o<1?`blur(${(1-o)*14}px)`:"none";}
+  // flashes on cuts
+  let f=0;[[6.0,.55,.25],[8.6,1,.4],[27.4,.8,.35]].forEach(([h,a,d])=>{if(t>=h)f=Math.max(f,a*(1-p(t,h,d)))});
+  $("flash").style.opacity=f;
+  // S1
+  caps("s1",0,t);
+  document.querySelectorAll("#s1 .badge").forEach((b,i)=>{const k=eb(p(t,0.5+i*0.22,0.3));b.style.transform=`scale(${k})`});
+  document.querySelectorAll("#s1 .icon").forEach((ic,i)=>{const k=p(t,0.5+i*0.22,0.3);ic.style.transform=`scale(${1+0.08*Math.sin(k*Math.PI)})`});
+  [["n1",1.5],["n2",2.0]].forEach(([id,s])=>{const k=eb(p(t,s,0.4));show($(id),cl(k),`translateY(${(1-k)*-160}px)`)});
+  // S2 chat
+  caps("s2",3,t);
+  const ch=[["c1",3.25],["c2",3.85],["c3",4.5],["c4",5.2]];
+  ch.forEach(([id,s])=>{const k=eb(p(t,s,0.3));show($(id),cl(k*1.3),`scale(${0.6+0.4*k})`);$(id).style.transformOrigin=id==="c2"||id==="c4"?"right bottom":"left bottom"});
+  const ty=$("ty");let tyv=0,tyTop=450;if(t>4.15&&t<4.5){tyv=1;tyTop=600}else if(t>3.0&&t<3.25){tyv=1;tyTop=280}ty.style.opacity=tyv;ty.style.top=tyTop+"px";
+  ty.querySelectorAll("i").forEach((d,i)=>{d.style.transform=`translateY(${Math.sin(t*14-i)*6}px)`});
+  // S3 headline
+  caps("s3",6,t);
+  const kb=eb(p(t,6.0,0.35));$("brk").style.transform=`scale(${1.6-0.6*kb}) rotate(${(1-kb)*-4}deg)`;$("brk").style.opacity=cl(kb*2);
+  const shake=t>6.0&&t<6.5?Math.sin(t*90)*14*(1-p(t,6,0.5)):0;$("s3").style.marginLeft=shake+"px";
+  ["h1","h2","h3"].forEach((id,i)=>{const k=eo(p(t,6.2+i*0.12,0.3));const el=$(id);el.style.opacity=k;
+    const red=p(t,6.75,0.5);const pc=el.querySelector(".p");pc.textContent=(red>0?"▼ "+(red*[8.1,7.4,9.2][i]).toFixed(1):"+0.0")+"%";
+    pc.style.color=red>0?"#ff4d4d":"#4ade80";el.style.borderColor=red>0?`rgba(255,59,48,${red})`:"#2a2a3a";
+    el.style.background=red>0?`rgba(80,10,16,${red})`:"#15151f";el.style.transform=`translateX(${(1-k)*300}px) ${red>0&&red<1?`translateX(${Math.sin(t*70+i)*6}px)`:""}`});
+  const kb2=eo(p(t,7.5,0.4));$("s3b").style.opacity=kb2;$("s3b").style.transform=`translateY(${(1-kb2)*40}px)`;
+  // S4 logo
+  const r=p(t,8.6,0.9);$("ring").style.transform=`scale(${1+r*9})`;$("ring").style.opacity=1-r;
+  [["lf",8.7],["ln",8.85],["ls",9.15],["lt",9.6]].forEach(([id,s])=>{const k=eb(p(t,s,0.45));show($(id),cl(k*1.5),`translateY(${(1-k)*80}px) scale(${0.7+0.3*k})`)});
+  $("ln").style.textShadow=`0 0 ${40+30*Math.sin(t*4)}px rgba(179,136,255,.8)`;
+  // S5 dashboard
+  caps("s5",10.8,t);
+  const ct=eo(p(t,11.1,1.6));$("tot").textContent=inr(1248560*ct);$("pl").textContent="▲ "+inr(18420*ct).replace("₹","₹")+" today  (+1.5%)";
+  const dg=eo(p(t,11.3,1.4));const a1=58*dg,a2=a1+31*dg,a3=a2+11*dg;
+  $("donut").style.background=`conic-gradient(#8a4fff 0 ${a1}%,#22d3ee ${a1}% ${a2}%,#f59e0b ${a2}% ${a3}%,#1e1e2e ${a3}% 100%)`;
+  $("lv").style.opacity=0.4+0.6*Math.abs(Math.sin(t*4));
+  ["t1","t2","t3","t4"].forEach((id,i)=>{const k=eo(p(t,11.6+i*0.18,0.35));const el=$(id);el.style.opacity=k;el.style.transform=`translateX(${(1-k)*120}px)`;
+    const fl=t>12.8?Math.max(0,Math.sin((t-12.8)*3+i*1.7)):0;el.style.background=`rgba(${i==1?"255,60,60":"60,255,120"},${fl*0.12})`});
+  // S6 radar
+  caps("s6",15,t);
+  const vals=[51,18,21,10];vals.forEach((v,i)=>{const k=eo(p(t,15.4+i*0.15,1.0));$("f"+(i+1)).style.width=(v*k*1.6)+"%";$("p"+(i+1)).textContent=Math.round(v*k)+"%"});
+  $("p1").style.color=t>16?"#ff4d4d":"#fff";
+  const capk=eo(p(t,16.1,0.4));$("cl").style.left="453px";$("cl").style.opacity=capk;
+  $("f1").style.boxShadow=t>16.3?`0 0 ${30+20*Math.sin(t*10)}px rgba(255,40,40,.8)`:"none";
+  [["g1",16.4],["g2",16.9],["g3",17.4]].forEach(([id,s])=>{const k=eb(p(t,s,0.35));show($(id),cl(k*1.4),`translateX(${(1-k)*-200}px)`)});
+  // S7 AI
+  caps("s7",18.6,t);
+  [["fa",18.9],["fb",19.15]].forEach(([id,s])=>{const k=eb(p(t,s,0.4));show($(id),cl(k*1.3),`translateY(${(1-k)*-200}px) rotate(${(1-k)*8}deg)`)});
+  const ka=eb(p(t,19.6,0.35));show($("ai"),cl(ka*1.3),`scale(${0.7+0.3*ka})`);$("ai").style.transformOrigin="left top";
+  const ks=eo(p(t,20.0,0.3));$("sh").style.opacity=ks;
+  for(let i=1;i<=6;i++){const k=eo(p(t,20.15+i*0.17,0.25));const el=$("r"+i);el.style.opacity=k;el.style.transform=`translateX(${(1-k)*-80}px)`;el.style.background=k>0&&k<1?"#2a1f50":"#13131d"}
+  // S8 compare
+  caps("s8",22,t);
+  ["k1","k2","k3"].forEach((id,i)=>{const k=eb(p(t,22.2+i*0.2,0.4));const el=$(id);el.style.opacity=cl(k*1.3);
+    el.style.transform=`translateY(${(1-k)*200}px) scale(${id==="k3"?1+0.05*eo(p(t,23.6,0.3)):1})`;
+    el.querySelectorAll("p").forEach((q,j)=>{const kk=eo(p(t,22.6+i*0.25+j*0.15,0.25));q.style.opacity=kk});});
+  // S9 privacy
+  caps("s9",24.8,t);
+  const lk=eb(p(t,25.2,0.4));$("shk").style.top=(-120+120*lk)+"px";
+  document.querySelector("#s9 .lockwrap").style.transform=`scale(${1+0.06*Math.sin(p(t,25.55,0.3)*Math.PI)})`;
+  [["q1",25.7],["q2",26.05],["q3",26.4]].forEach(([id,s])=>{const k=eb(p(t,s,0.35));show($(id),cl(k*1.4),`translateX(${(1-k)*150}px)`)});
+  // S10 CTA
+  [["w1",27.5],["w2",27.85],["w3",28.2]].forEach(([id,s])=>{const k=eb(p(t,s,0.3));show($(id),cl(k*1.5),`scale(${2-k})`)});
+  [["cn",28.6],["cs",28.8]].forEach(([id,s])=>{const k=eo(p(t,s,0.4));show($(id),k,`translateY(${(1-k)*40}px)`)});
+  const ku=eb(p(t,29.0,0.35));show($("url"),cl(ku*1.4),`scale(${0.8+0.2*ku})`);
+  const kl=eo(p(t,29.3,0.4));show($("slo"),kl,`translateY(${(1-kl)*30}px)`);
+  
+};
+render(0);
+</script></body></html>
