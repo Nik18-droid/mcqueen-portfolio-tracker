@@ -13,7 +13,7 @@
 ![Price](https://img.shields.io/badge/price-free%20forever-ff8c00)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
-[**⬇️ Download v1.0**](https://github.com/Nik18-droid/mcqueen-portfolio-tracker/releases/latest) · [**See the demo**](examples/Portfolio-Tracker-DEMO.xlsx) · [**Start in 10 minutes**](#-start-in-10-minutes) · [**The Privacy Promise**](#-the-privacy-promise)
+[**⬇️ Download the template**](https://github.com/Nik18-droid/mcqueen-portfolio-tracker/raw/main/template/Portfolio-Tracker-Template.xlsx) · [**See the demo**](examples/Portfolio-Tracker-DEMO.xlsx) · [**Start in 10 minutes**](#-start-in-10-minutes) · [**The Privacy Promise**](#-the-privacy-promise)
 
 </div>
 
@@ -113,7 +113,7 @@ Built to be filled and read by **any AI**. Drop in your broker reports, paste on
 ## 🚀 Start in 10 minutes
 
 **Step 1. Get your private copy (Google Sheets)**
-- Download [`Portfolio-Tracker-Template.xlsx`](template/Portfolio-Tracker-Template.xlsx) (or the [latest release](https://github.com/Nik18-droid/mcqueen-portfolio-tracker/releases/latest)).
+- Download [`Portfolio-Tracker-Template.xlsx`](template/Portfolio-Tracker-Template.xlsx).
 - Google Drive > New > File upload > right-click the file > Open with > Google Sheets > File > Save as Google Sheets.
 - File > Settings > Time zone: your city.
 
