@@ -3,10 +3,8 @@
 # 🏁 McQueen Portfolio Tracker
 
 
-https://github.com/user-attachments/assets/23604e9b-4a01-4854-a5d2-de3b517a1975
 
-
-
+https://github.com/user-attachments/assets/62e895ce-103c-4329-9ee7-2972aab50f5e
 
 
 
