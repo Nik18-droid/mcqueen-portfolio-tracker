@@ -2,9 +2,9 @@
 
 Everything in `McQueen-Ad-30s.mp4` is generated: no stock footage, no samples, no licensed music.
 
-- `ad.html`: every scene, animated from a single time value (`render(t)`)
+- `ad.html`: light theme, with match-cut transitions (each scene hands an object to the next). Every scene, animated from a single time value (`render(t)`)
 - `render.js`: renders 900 frames (30 fps) with Playwright and encodes them with ffmpeg
-- `music.py`: the original soundtrack, synthesized with numpy and scipy and timed to every cut
+- `music.py`: the original soundtrack, synthesized with numpy and scipy and timed to every cut. Act 1 (the problem) is tense A minor with a ticking clock and heartbeat. Act 2 (the solution) is bright C major with ukulele, marimba, whistle and the McQueen jingle.
 
 Rebuild:
 ```
