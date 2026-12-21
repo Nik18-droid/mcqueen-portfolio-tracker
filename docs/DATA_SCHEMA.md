@@ -15,14 +15,14 @@
 | J | currency | yes | INR, USD, GBP, EUR, AED, SGD | INR |
 | K | sector | recommended | Simple sector; `Diversified` for index and diversified funds | Financials |
 | L | theme | recommended | The headline that moves it; `Core` for broad index funds | Indian banks |
-| M | manual_price | only when needed | Price to use when Google Finance has none (mutual fund NAV, unlisted, bonds) | 92.40 |
+| M | manual_price | only when needed | Price to use when there is no live price (unlisted, bonds, FDs, a fund without an ISIN). Leave empty for funds with an ISIN: the NAV comes from AMFI | 92.40 |
 | N | first_buy_date | optional | YYYY-MM-DD, for the tax status column | 2025-06-10 |
 | O | isin | optional | 12 characters | INE040A01034 |
 | P | notes | optional | Source file, anything unusual | from zerodha_holdings.xlsx |
 
 ## Calculated columns (grey, Q onward: never type here)
 
-Google symbol, price used, price source (🟢 Live / ✍️ Manual / ⚠️ Not found), value, invested, P&L, return %, FX to base, value / invested / P&L in base currency, weight % of total wealth, day change %, 52-week low and high, % above 52-week low, cap check, tax status, news link.
+Google symbol, price used, price source (🟢 Live / 🟢 Live NAV (AMFI) / ✍️ Manual / ⏳ or ⚠️ not found), value, invested, P&L, return %, FX to base, value / invested / P&L in base currency, weight % of total wealth, day change %, 52-week low and high, % above 52-week low, cap check, tax status, news link.
 
 ## Google Finance symbol rules (used by the sheet)
 

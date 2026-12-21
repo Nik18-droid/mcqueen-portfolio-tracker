@@ -23,6 +23,8 @@ FIRST, LAST = 6, 205          # holdings data rows (200 rows)
 CFIRST, CLAST = 6, 35         # cash rows
 WFIRST, WLAST = 6, 105        # watchlist rows
 JFIRST, JLAST = 17, 216       # journal rows
+LFIRST, LLAST = 6, 105        # fund look-through rows
+AMFI = "https://www.amfiindia.com/spages/NAVAll.txt"   # free daily NAV file for every Indian mutual fund
 
 PURPLE = "4B2683"
 INK = "1F1F24"
@@ -85,13 +87,17 @@ lines = [
     ("A1", "Purpose", "One live tracker for all your Indian investments, plus US stocks bought through Indian sub-brokers (INDmoney, Vested and others), in one currency."),
     ("A2", "You type", "Only the WHITE columns: the 📥 Holdings tab, the 💵 Cash tab and the ⚙️ Settings tab. Grey columns are formulas. Never type in them."),
     ("A3", "Live data", "Prices, 52-week range, day change and currency rates come from Google Finance and refresh by themselves. This is a Google Sheets tool: live prices do not work in Excel. Prices can lag by up to 20 minutes."),
-    ("A4", "Not covered by live prices", "Indian mutual funds, unlisted shares, bonds, FDs, crypto on some exchanges. Type the price in the 'Manual price' column."),
+    ("A4", "Mutual funds (India)", "Live too: put the fund's ISIN in the ISIN column and the NAV comes from AMFI's free daily file (updates once a day, after the market). No ISIN = type the NAV in 'Manual price'."),
+    ("A5", "Not covered by live prices", "Unlisted shares, bonds, FDs, some SME stocks and some crypto. Type the price in the 'Manual price' column."),
     ("P.", "🔒 PRIVACY: WHO CAN SEE THIS SHEET?", ""),
     ("P1", "Only you", "This copy lives in YOUR Google Drive, under your Google login. It is private unless you press Share."),
     ("P2", "Not the template owner", "Your copy is a new file owned by you, with no link back to the original. The repository owner cannot see it."),
     ("P3", "Nothing is sent out", "No scripts, no macros, no add-ins. GOOGLEFINANCE and IMPORTFEED only FETCH public prices, currency rates and headlines. Your quantities and amounts never leave this sheet."),
     ("P4", "Keep it safe", "Turn on 2-step verification for your Google account. Never share this sheet as Editor. Never share broker passwords or OTPs with anyone, including an AI."),
-    ("B.", "HOW TO FILL IT (5 MINUTES)", ""),
+    ("0.", "TRY IT IN 2 MINUTES (no broker reports needed)", ""),
+    ("01", "Try first", "Type 3 holdings in 📥 Holdings (Broker, Market, Asset type, Ticker, Exchange, Quantity, Avg cost, Currency), or paste rows from examples/sample_holdings.csv in the repo. The 📊 Dashboard fills in by itself."),
+    ("02", "Then go real", "Happy with it? Clear the rows and load your real holdings with the steps below."),
+    ("B.", "HOW TO FILL IT WITH YOUR REAL HOLDINGS (10 MINUTES)", ""),
     ("B1", "Step 1", "Download the holdings report from each broker. Exact clicks per broker: docs/brokers in the GitHub repo."),
     ("B2", "Step 2", "Give this sheet (or the import CSV) plus your reports to any AI, with the prompt in AI_INSTRUCTIONS.md. Or run scripts/normalize_holdings.py yourself, fully offline."),
     ("B3", "Step 3", "Paste or let the AI write rows into 📥 Holdings. One row per stock per broker. Same stock in two brokers = two rows."),
@@ -100,11 +106,11 @@ lines = [
     ("C.", "SAFETY RULES (FOR EVERY AI)", ""),
     ("C1", "Zero execution", "An AI using this sheet NEVER places, changes or cancels a trade, and never asks for broker passwords, OTPs or PINs. The human trades manually."),
     ("C2", "Privacy", "Delete PAN, client ID, demat/BO ID, account numbers, phone, email and address from reports BEFORE sharing them with any AI. This sheet never needs them."),
-    ("C3", "Write scope", "AI may write only to: 📥 Holdings, 💵 Cash, 👀 Watchlist, 📰 News, 📓 Decision Journal, 🧾 Sync Log. ⚙️ Settings and this tab change only with the owner's approval."),
+    ("C3", "Write scope", "AI may write only to: 📥 Holdings, 💵 Cash, 🔍 Look-Through, 👀 Watchlist, 📰 News, 📓 Decision Journal, 🧾 Sync Log. ⚙️ Settings and this tab change only with the owner's approval."),
     ("C4", "Honesty", "Every number dated and sourced. Fact, estimate and opinion labelled. No single price target. No guessing missing data: leave it blank and say so."),
     ("D.", "INVESTING GUARDRAILS (edit the numbers in ⚙️ Settings)", ""),
     ("D1", "One stock", "Max 5% of total wealth (2 to 3% for IPOs, small caps and binary events)."),
-    ("D2", "One theme", "Max 30% of invested money. A theme = holdings one headline moves together (for example AI chips)."),
+    ("D2", "One theme", "Max 30% of holdings value. A theme = holdings one headline moves together (for example AI chips). Theme Radar counts the Theme labels you type, plus fund look-through rows (🔍 Look-Through tab). 'Core' (broad index or flexi cap funds) is left out of the cap."),
     ("D3", "One sector", "Max 35% of invested money."),
     ("D4", "Gold + silver", "Under 10%. Cash buffer 10 to 15% in volatile markets, deployed in stages."),
     ("D5", "Loss limit", "Total return -10% = AMBER (no new single-stock buys). -15% = RED (full review)."),
@@ -142,7 +148,7 @@ header_row(st, 4, ["Setting", "Value", "What it does"])
 settings = [
     ("Base currency", "INR", "Everything is totalled in this currency. INR, USD, GBP, EUR, AED, SGD..."),
     ("Max one stock (% of total wealth)", 0.05, "Guardrail D1"),
-    ("Max one theme (% of invested)", 0.30, "Guardrail D2"),
+    ("Max one theme (% of holdings value)", 0.30, "Guardrail D2 (Theme Radar)"),
     ("Max one sector (% of invested)", 0.35, "Guardrail D3"),
     ("Max gold + silver (% of total)", 0.10, "Guardrail D4"),
     ("Cash buffer minimum (% of total)", 0.10, "Guardrail D4"),
@@ -195,7 +201,7 @@ widths(st, {"E": 14})
 # ================================================================ HOLDINGS
 h = wb.create_sheet("📥 Holdings")
 title(h, "📥 HOLDINGS: one row per stock per broker",
-      "Type or paste WHITE columns B to O only (or let your AI do it from your broker reports). GREY columns calculate by themselves. Leave a row blank to skip it.", 33)
+      "Type or paste WHITE columns B to P only (or let your AI do it). GREY columns calculate by themselves. Mutual funds: fill the ISIN column for a live NAV.", 33)
 inputs = ["Broker", "Market", "Asset type", "Ticker", "Exchange", "Name", "Quantity", "Avg cost (per unit, local)",
           "Currency", "Sector", "Theme", "Manual price (optional)", "First buy date (optional)", "ISIN (optional)", "Notes"]
 calcs = ["Google symbol", "Price used", "Price source", "Value (local)", "Invested (local)", "P&L (local)", "Return %",
@@ -213,10 +219,14 @@ TOTAL = "'📊 Dashboard'!$D$6"
 for rr in range(FIRST, LAST + 1):
     g = lambda c: f"{c}{rr}"
     blank = f'{g(TK)}=""'
+    isfund = f'AND({g(AT)}="Mutual fund",{g(IS)}<>"")'
+    nav = (f'LET(d,IMPORTDATA("{AMFI}",";"),r,IFERROR(MATCH({g(IS)},INDEX(d,0,2),0),MATCH({g(IS)},INDEX(d,0,3),0)),'
+           f'w,INDEX(d,r,0),INDEX(w,1,COUNTA(w)-1))')
     f = {
         GS: f'=IF({blank},"",IF({g(EX)}="NSE","NSE:"&{g(TK)},IF({g(EX)}="BSE","BOM:"&{g(TK)},IF({g(EX)}="LSE","LON:"&{g(TK)},IF(OR({g(EX)}="",{g(EX)}="OTHER"),{g(TK)},{g(EX)}&":"&{g(TK)})))))',
-        PU: f'=IF({blank},"",IF({g(MP)}<>"",{g(MP)},IFERROR(GOOGLEFINANCE({g(GS)},"price"),{g(AC)})))',
-        PS: f'=IF({blank},"",IF({g(MP)}<>"","✍️ Manual",IF(ISNUMBER(IFERROR(GOOGLEFINANCE({g(GS)},"price"),"")),"🟢 Live","⚠️ Not found: using cost, add manual price")))',
+        PU: f'=IF({blank},"",IF({g(MP)}<>"",{g(MP)},IF({isfund},IFERROR({nav},{g(AC)}),IFERROR(GOOGLEFINANCE({g(GS)},"price"),{g(AC)}))))',
+        PS: (f'=IF({blank},"",IF({g(MP)}<>"","✍️ Manual",IF({isfund},IF(ISNUMBER(IFERROR({nav},"")),"🟢 Live NAV (AMFI, daily)","⏳ NAV loading from AMFI (or ISIN not found: check it, or add manual price)"),'
+             f'IF(ISNUMBER(IFERROR(GOOGLEFINANCE({g(GS)},"price"),"")),"🟢 Live",IF({g(AT)}="Mutual fund","⚠️ Fund: add its ISIN for a live NAV","⚠️ Not found: using cost, add manual price")))))'),
         VL: f'=IF({blank},"",{g(QT)}*{g(PU)})',
         IV: f'=IF({blank},"",{g(QT)}*{g(AC)})',
         PL: f'=IF({blank},"",{g(VL)}-{g(IV)})',
@@ -290,6 +300,7 @@ title(d, "📊 DASHBOARD: total wealth, risk and guardrails",
       "Everything here is calculated. Base currency is set in ⚙️ Settings. Prices via GOOGLEFINANCE (can lag up to 20 min).", 10)
 H = "'📥 Holdings'!"
 CS = "'💵 Cash'!"
+LT = "'🔍 Look-Through'!"
 rngc = lambda c: f"{H}${c}${FIRST}:${c}${LAST}"
 widths(d, {"B": 30, "C": 4, "D": 18, "E": 14, "F": 30, "G": 4, "H": 18, "I": 14, "J": 14, "K": 14})
 section(d, "B4", "💰 TOTAL WEALTH", 4)
@@ -318,11 +329,11 @@ d["D6"].font = Font(bold=True, size=16, color=PURPLE)
 
 section(d, "F4", "🛡️ GUARDRAILS", 5)
 guards = [
-    ("Biggest single stock (% of total, funds excluded)",
-     f"=IFERROR(MAX(ARRAYFORMULA(IF({rngc(AT)}=\"Stock\",SUMIF({rngc(TK)},{rngc(TK)},{rngc(WT)}),0))),0)",
+    ("Biggest single stock (% of total, incl. fund look-through)",
+     f"=MAX(IFERROR(MAX(ARRAYFORMULA(IF({rngc(AT)}=\"Stock\",SUMIF({rngc(TK)},{rngc(TK)},{rngc(WT)}),0))),0),IFERROR(MAX({LT}$K${LFIRST}:$K${LLAST}),0))",
      f'=IF(H6>{S["stock"]},"🔴 Over "&TEXT({S["stock"]},"0%")&" cap","🟢 OK")'),
-    ("Biggest theme (% of invested, \"Core\" excluded)",
-     f"=IFERROR(MAX(ARRAYFORMULA(SUMIF({rngc(TH)},FILTER({rngc(TH)},{rngc(TH)}<>\"\",{rngc(TH)}<>\"Core\"),{rngc(IB)})))/D8,0)",
+    ("🧭 Theme Radar: biggest theme (% of holdings, Core excluded)",
+     "=IFERROR(MAX(FILTER(I33:I44,F33:F44<>\"Core\",F33:F44<>\"\",F33:F44<>\"(add holdings)\")),0)",
      f'=IF(H7>{S["theme"]},"🔴 Over "&TEXT({S["theme"]},"0%")&" cap","🟢 OK")'),
     ("Biggest sector (% of invested, \"Diversified\" excluded)",
      f"=IFERROR(MAX(ARRAYFORMULA(SUMIF({rngc(SE)},FILTER({rngc(SE)},{rngc(SE)}<>\"\",{rngc(SE)}<>\"Diversified\"),{rngc(IB)})))/D8,0)",
@@ -352,7 +363,7 @@ for i, (k, val, status) in enumerate(guards):
         d[f"{cc}{rr}"].border = BOX
 d["H13"].number_format = "0"
 
-def breakdown(top_row, label_col, label, key_col):
+def breakdown(top_row, label_col, label, key_col, extra=None):
     section(d, f"{label_col}{top_row}", label, 4)
     L = label_col
     V = get_column_letter(d[f"{L}1"].column + 2)
@@ -364,10 +375,16 @@ def breakdown(top_row, label_col, label, key_col):
         d[f"{cc}{top_row + 1}"].font = Font(bold=True, color=WHITE)
         d[f"{cc}{top_row + 1}"].fill = fill(INK)
     start = top_row + 2
-    d[f"{L}{start}"] = f'=IFERROR(SORT(UNIQUE(FILTER({rngc(key_col)},{rngc(key_col)}<>""))),"(add holdings)")'
+    if extra:
+        lk, lv = extra
+        d[f"{L}{start}"] = (f'=IFERROR(SORT(UNIQUE(FILTER({{{rngc(key_col)};{LT}${lk}${LFIRST}:${lk}${LLAST}}},'
+                            f'{{{rngc(key_col)};{LT}${lk}${LFIRST}:${lk}${LLAST}}}<>""))),"(add holdings)")')
+    else:
+        d[f"{L}{start}"] = f'=IFERROR(SORT(UNIQUE(FILTER({rngc(key_col)},{rngc(key_col)}<>""))),"(add holdings)")'
     for k in range(12):
         rr = start + k
-        d[f"{V}{rr}"] = f'=IF({L}{rr}="","",SUMIF({rngc(key_col)},{L}{rr},{rngc(VB)}))'
+        add = f'+SUMIF({LT}${extra[0]}${LFIRST}:${extra[0]}${LLAST},{L}{rr},{LT}${extra[1]}${LFIRST}:${extra[1]}${LLAST})' if extra else ''
+        d[f"{V}{rr}"] = f'=IF(OR({L}{rr}="",{L}{rr}="(add holdings)"),"",SUMIF({rngc(key_col)},{L}{rr},{rngc(VB)}){add})'
         d[f"{P}{rr}"] = f'=IF(OR({L}{rr}="",$D$7=0),"",{V}{rr}/$D$7)'
         d[f"{V}{rr}"].number_format = "#,##0"
         d[f"{P}{rr}"].number_format = "0.0%"
@@ -375,7 +392,14 @@ def breakdown(top_row, label_col, label, key_col):
 breakdown(16, "B", "🌍 BY MARKET", MK)
 breakdown(16, "F", "🏦 BY BROKER", B)
 breakdown(31, "B", "🏭 BY SECTOR", SE)
-breakdown(31, "F", "🧩 BY THEME (one headline moves these together)", TH)
+breakdown(31, "F", "🧭 THEME RADAR (one headline moves these together)", TH, extra=("L", "H"))
+d["F45"] = ("How themes are counted: the Theme you type on each holding, plus the share of each fund you list in 🔍 Look-Through "
+            "(so a bank held directly and inside a flexi cap fund adds up). Core is left out of the cap. Look-through slices also stay "
+            "inside the fund's own row, so this column can add up to more than 100%.")
+d["F45"].font = Font(italic=True, size=8, color="666666")
+d["F45"].alignment = Alignment(wrap_text=True, vertical="top")
+d.merge_cells("F45:I45")
+d.row_dimensions[45].height = 48
 breakdown(46, "B", "🧱 BY ASSET TYPE", AT)
 
 section(d, "F46", "🏆 TOP 10 HOLDINGS BY VALUE", 5)
@@ -459,15 +483,38 @@ section(n, "B30", "⚡ LIVE FEEDS", 6)
 feeds = [
     ("🇮🇳 India markets", "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms", "https://economictimes.indiatimes.com/markets", "Economic Times"),
     ("🇮🇳 India latest", "https://www.moneycontrol.com/rss/latestnews.xml", "https://www.moneycontrol.com/news/business/markets/", "Moneycontrol"),
-    ("🇺🇸 US markets", "https://www.cnbc.com/id/100003114/device/rss/rss.xml", "https://www.cnbc.com/markets/", "CNBC"),
+    ("🇺🇸 US markets", "https://news.google.com/rss/search?q=stock+market+when:1d&hl=en-US&gl=US&ceid=US:en", "https://www.cnbc.com/markets/", "Google News"),
     ("🌍 Global business", "https://feeds.bbci.co.uk/news/business/rss.xml", "https://www.bbc.co.uk/news/business", "BBC"),
 ]
 for i, (lbl, rss, page, src) in enumerate(feeds):
     rr = 31 + i * 6
     n[f"B{rr}"] = lbl
     n[f"B{rr}"].font = Font(bold=True)
-    n[f"C{rr}"] = f'=IFERROR(IMPORTFEED("{rss}","items title",FALSE,5),HYPERLINK("{page}","🔗 Open {src} headlines"))'
+    n[f"C{rr}"] = f'=IFERROR(ARRAY_CONSTRAIN(UNIQUE(IMPORTFEED("{rss}","items title",FALSE,10)),5,1),HYPERLINK("{page}","🔗 Open {src} headlines"))'
     n[f"D{rr}"] = src
+
+# ================================================================ LOOK-THROUGH
+lt = wb.create_sheet("🔍 Look-Through")
+title(lt, "🔍 LOOK-THROUGH: what is inside your funds",
+      "Optional. List a fund's biggest holdings (from its monthly factsheet) so Theme Radar and the stock cap see overlap. Example: HDFC Bank held directly AND inside a flexi cap fund.", 11)
+header_row(lt, 5, ["Fund ticker (as in 📥 Holdings)", "Stock inside the fund", "Stock name", "% of the fund",
+                   "Theme (blank = use the stock's theme)", "Fund value (base)", "Your money in it via the fund",
+                   "Direct holding (base)", "Total exposure (direct + all funds)", "% of total wealth", "Theme used"])
+for rr in range(LFIRST, LLAST + 1):
+    lt[f"G{rr}"] = f'=IF(B{rr}="","",SUMIF({H}${TK}${FIRST}:${TK}${LAST},B{rr},{H}${VB}${FIRST}:${VB}${LAST}))'
+    lt[f"H{rr}"] = f'=IF(OR(B{rr}="",N(E{rr})=0),"",G{rr}*E{rr})'
+    lt[f"I{rr}"] = f'=IF(C{rr}="","",SUMIF({H}${TK}${FIRST}:${TK}${LAST},C{rr},{H}${VB}${FIRST}:${VB}${LAST}))'
+    lt[f"J{rr}"] = f'=IF(C{rr}="","",I{rr}+SUMIF($C${LFIRST}:$C${LLAST},C{rr},$H${LFIRST}:$H${LLAST}))'
+    lt[f"K{rr}"] = f'=IF(OR(C{rr}="",N({TOTAL})=0),"",J{rr}/{TOTAL})'
+    lt[f"L{rr}"] = f'=IF(C{rr}="","",IF(F{rr}<>"",F{rr},IFERROR(INDEX({H}${TH}${FIRST}:${TH}${LAST},MATCH(C{rr},{H}${TK}${FIRST}:${TK}${LAST},0)),"")))'
+    for cc in "GHIJKL":
+        lt[f"{cc}{rr}"].fill = fill(GREY)
+    for cc in "GHIJ":
+        lt[f"{cc}{rr}"].number_format = "#,##0"
+    lt[f"E{rr}"].number_format = "0.0%"
+    lt[f"K{rr}"].number_format = "0.0%"
+widths(lt, {"B": 16, "C": 14, "D": 24, "E": 10, "F": 20, "G": 13, "H": 14, "I": 13, "J": 16, "K": 11, "L": 18})
+lt.freeze_panes = "D6"
 
 # ================================================================ JOURNAL
 j = wb.create_sheet("📓 Decision Journal")
@@ -536,6 +583,32 @@ if "--sample" in sys.argv:
             h.cell(row=FIRST + i, column=2 + k_i, value=v)
     c_["B6"], c_["C6"], c_["D6"], c_["E6"] = "Demo India broker", "INR", 25000, "2026-12-19"
     c_["B7"], c_["C7"], c_["D7"], c_["E7"] = "Demo US broker", "USD", 150, "2026-12-19"
+    # fund look-through (illustrative % only: check the fund's latest factsheet)
+    for i, row in enumerate([("PPFAS-FLEXI", "HDFCBANK", "HDFC Bank", 0.08, ""),
+                             ("PPFAS-FLEXI", "ITC", "ITC", 0.05, "FMCG")]):
+        for k_i, v in enumerate(row):
+            if v != "":
+                lt.cell(row=LFIRST + i, column=2 + k_i, value=v)
+    # three sample journal rows: a buy with a reason, a pre-mortem, and reviews that are due (orange)
+    D = datetime.date
+    journal = [
+        (D(2026, 11, 5), "TCS", "India", "Buy", "✅ BUY in 2 stages", 3420, "Close above 3,400 on volume",
+         "Close below 3,150", "+20% (about 4,100)", "IT spend recovering; quality name near 52-week low",
+         "US clients cut budgets again, rupee strengthens", "Two quarters of falling deal wins", None, None),
+        (D(2026, 12, 10), "MSFT", "US", "Hold review", "🟡 HOLD, no add", 415, "Add only on a close above 450",
+         "Close below 380", "Trim at +20%", "Cloud and AI demand still growing",
+         "AI capex fails to pay back, cloud growth slows under 25%", "Azure growth under 20% for 2 quarters", None, None),
+        (D(2026, 9, 1), "KO", "US", "Buy", "✅ BUY (defensive)", 61.5, "Buy under 62", "Close below 56",
+         "Hold for dividends", "Steady cash flow balances the riskier names",
+         "Sugar taxes and weight-loss drugs cut volumes", "Volume falls 3 quarters running",
+         "✅ Right: held up while tech fell", None),
+    ]
+    for i, row in enumerate(journal):
+        rr = JFIRST + i
+        for k_i, v in enumerate(row[:12]):
+            j.cell(row=rr, column=2 + k_i, value=v)
+        if row[12]:
+            j[f"Q{rr}"] = row[12]
     out = os.path.join(ROOT, "examples", "Portfolio-Tracker-DEMO.xlsx")
 else:
     out = os.path.join(ROOT, "template", "Portfolio-Tracker-Template.xlsx")

@@ -24,7 +24,10 @@ RISKY_PARTS = {
 }
 FETCHERS = ["GOOGLEFINANCE", "IMPORTFEED", "IMPORTXML", "IMPORTHTML", "IMPORTDATA", "IMPORTRANGE", "WEBSERVICE",
             "IMAGE"]
-ALLOWED = {"GOOGLEFINANCE", "IMPORTFEED"}
+ALLOWED = {"GOOGLEFINANCE", "IMPORTFEED", "IMPORTDATA (fixed AMFI address only)"}
+# IMPORTDATA is allowed only with a fixed public address typed in full: nothing from your cells can ride along.
+SAFE_IMPORTDATA_URLS = {"https://www.amfiindia.com/spages/NAVAll.txt"}
+Q = r'(?:&quot;|")+'
 
 
 def main(path):
@@ -42,8 +45,17 @@ def main(path):
                     c = len(re.findall(rf"\b{f}\(", xml))
                     if c:
                         found[f] = found.get(f, 0) + c
-                for url in set(re.findall(r'IMPORT\w+\((?:&quot;|")(https?://[^"&]+)', xml)):
+                for url in set(re.findall(r'IMPORT\w+\((?:&quot;|")+(https?://[^"&]+)', xml)):
                     print(f"   feed URL: {url}")
+                calls = len(re.findall(r"\bIMPORTDATA\(", xml))
+                fixed = re.findall(rf"\bIMPORTDATA\({Q}(https?://[^\"&]+){Q}\s*[,)]", xml)
+                if calls:
+                    bad = calls - sum(1 for u in fixed if u in SAFE_IMPORTDATA_URLS)
+                    if bad:
+                        problems.append(f"{bad} IMPORTDATA call(s) in {n} use an address that is not the fixed AMFI NAV file")
+                    else:
+                        k = "IMPORTDATA (fixed AMFI address only)"
+                        found[k] = found.get(k, 0) + found.pop("IMPORTDATA", 0)
     for f, c in sorted(found.items()):
         print(f"   {f}: {c} formulas" + ("" if f in ALLOWED else "   ⚠️ not expected"))
         if f not in ALLOWED:
@@ -52,7 +64,7 @@ def main(path):
         print("❌ NOT SAFE: " + "; ".join(problems))
         sys.exit(1)
     print("✅ SAFE: no macros, no external links, no data connections, no add-ins. "
-          "Live formulas only fetch public prices, FX rates and news headlines.")
+          "Live formulas only fetch public prices, FX rates, fund NAVs and news headlines.")
 
 
 if __name__ == "__main__":

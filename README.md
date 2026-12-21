@@ -20,7 +20,9 @@ https://github.com/user-attachments/assets/62e895ce-103c-4329-9ee7-2972aab50f5e
 ![Price](https://img.shields.io/badge/price-free%20forever-ff8c00)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
-[**▶️ Watch the 30s ad**](media/McQueen-Ad-30s.mp4) · [**⬇️ Download the template (for Google Sheets)**](https://github.com/Nik18-droid/mcqueen-portfolio-tracker/raw/main/template/Portfolio-Tracker-Template.xlsx) · [**See the demo**](examples/Portfolio-Tracker-DEMO.xlsx) · [**Start in 10 minutes**](#-start-in-10-minutes) · [**The Privacy Promise**](#-the-privacy-promise)
+[**👀 Open the live demo**](https://docs.google.com/spreadsheets/d/1qLCuo97qQfcxHEOT8HBvd88k8IyJgzdVJ2J4Mlrl3VA/edit?usp=sharing) · [**📋 Make your own copy (1 click)**](https://docs.google.com/spreadsheets/d/1Yg-qTU28vMX_jQ9idghsXF6he0RfWIFbQ49vFlhzU-0/copy) · [**⚡ Try it in 2 minutes**](#-try-it-in-2-minutes) · [**▶️ Watch the 30s ad**](media/McQueen-Ad-30s.mp4) · [**🔒 The Privacy Promise**](#-the-privacy-promise)
+
+<sub>The demo opens in Google Sheets, view only, with fake holdings and real live prices. No sign-up, no download.</sub>
 
 </div>
 
@@ -51,7 +53,7 @@ Your tracker lives in **your own Google Drive**. Not on our servers (we have non
 <td width="33%" valign="top">
 
 ### ⚡ Live, Not Manual
-Prices, 52-week ranges and USD to INR rates flow in from **Google Finance** by themselves. Open the sheet and it is already up to date.
+Stock and ETF prices, 52-week ranges and USD to INR rates flow in from **Google Finance** by themselves. **Indian mutual funds too:** add the fund's ISIN and the NAV comes from AMFI's free daily file.
 
 </td>
 <td width="33%" valign="top">
@@ -70,11 +72,12 @@ Built to be filled and read by **any AI**. Drop in your broker reports, paste on
 | Feature | What it does for you |
 |---|---|
 | **⚡ LiveLens Dashboard** | Your total wealth in ₹ (or $ or £), P&L, return, cash, and today's move, split by market, broker, sector, theme and asset type, with a top 10 holdings board. |
-| **🧭 Theme Radar** | Finds the concentration other apps hide. NVDA, TSM and MU in three apps feel diversified; Theme Radar shows they are one bet on AI chips. |
+| **🧭 Theme Radar** | Finds the concentration other apps hide. NVDA, TSM and MU in three apps feel diversified; Theme Radar shows they are one bet on AI chips. **How it counts:** it adds up the Theme label you give each holding, plus the share of each fund you list in Fund X-Ray. Broad funds you tag `Core` are left out of the theme cap. |
+| **🔍 Fund X-Ray (Look-Through)** | Holding HDFC Bank directly **and** through a flexi cap fund? List the fund's top holdings from its monthly factsheet and McQueen adds both together, so the stock cap and Theme Radar see the real overlap. |
 | **🛡️ Guardrail Engine** | 8 live safety checks: stock cap, theme cap, sector cap, gold limit, cash buffer, loss limit, benchmark gap, missing prices. Each one is 🟢, 🟠 or 🔴, and you set the limits. |
 | **🚦 11 Safe Gates** | A professional, step-by-step checklist for any buy idea: earnings quality, balance sheet, governance, value chain, macro, events, sentiment, momentum and risk. Three hard gates can veto a buy on their own. |
-| **📓 Truth Journal** | Every buy, sell or hold call with its reason, its "how this could fail" note and its exit rule. It flags reviews at 30 and 90 days and shows your real right-call rate. |
-| **📰 Signal Desk** | A live market strip, live headlines from Economic Times, Moneycontrol, CNBC and BBC, and one-line news cards tied to the stocks you actually own. |
+| **📓 Truth Journal** | Every buy, sell or hold call with its reason, its "how this could fail" note and its exit rule. It flags reviews at 30 and 90 days in orange and shows your real right-call rate. The demo has 3 sample calls so you can see it working. |
+| **📰 Signal Desk** | A live market strip, live headlines from Economic Times, Moneycontrol, Google News and BBC, and one-line news cards tied to the stocks you actually own. |
 | **👀 Trigger Watchlist** | Park ideas with a buy trigger and a stop. The status turns 🟢 the moment the price crosses your trigger. |
 | **🧾 Tax Clock** | Every holding shows short term or long term, and the days left until it turns long term (Indian and US rules). |
 | **📥 Bring Your Own Report** | Works with the reports you already download: Groww, Zerodha, Angel One, Upstox, ICICI Direct, Dhan, CAS, INDmoney, Vested and more. Step-by-step guides included. |
@@ -92,7 +95,7 @@ Built to be filled and read by **any AI**. Drop in your broker reports, paste on
 |---|---|
 | Where does my data live? | In **your own Google Drive**, under your Google login, like any private Google file. |
 | Can the person who made this template see my copy? | **No.** Your copy is a brand new file owned by you, with no link back, no tracking and no shared access. |
-| Does the sheet send my numbers anywhere? | **No.** There are no scripts, macros, add-ons or Apps Script. The live formulas only **fetch** public prices, currency rates and headlines. Your quantities and amounts never leave the sheet. |
+| Does the sheet send my numbers anywhere? | **No.** There are no scripts, macros, add-ons or Apps Script. The live formulas only **fetch** public prices, currency rates, fund NAVs and headlines from fixed public addresses. Your quantities and amounts never leave the sheet. |
 | Who else can open it? | Nobody, unless **you** press Share. |
 | Can I check this myself? | Yes. In the sheet, Extensions > Apps Script is empty, and Share shows only you. For the file, run `python3 scripts/verify_file_safety.py template/Portfolio-Tracker-Template.xlsx`. |
 | What about Google? | Google stores it like your other Drive files, protected by your Google login. Turn on 2-step verification. |
@@ -117,7 +120,19 @@ Built to be filled and read by **any AI**. Drop in your broker reports, paste on
 
 ---
 
-## 🚀 Start in 10 minutes
+## ⚡ Try it in 2 minutes
+
+No broker reports, no AI, no upload. Just see it work.
+
+1. **Look first:** open the [live demo](https://docs.google.com/spreadsheets/d/1qLCuo97qQfcxHEOT8HBvd88k8IyJgzdVJ2J4Mlrl3VA/edit?usp=sharing) (view only, fake holdings, real live prices).
+2. **Make your copy:** click [**Make a copy**](https://docs.google.com/spreadsheets/d/1Yg-qTU28vMX_jQ9idghsXF6he0RfWIFbQ49vFlhzU-0/copy). It lands in your own Google Drive, private to you.
+3. **If Google shows a yellow bar saying "Allow access"**, click it once. That lets the sheet fetch headlines and fund NAVs (it only fetches; nothing is sent).
+4. **Type 3 holdings** in 📥 Holdings: Broker, Market, Asset type, Ticker, Exchange, Quantity, Avg cost, Currency. Or paste rows from [`examples/sample_holdings.csv`](examples/sample_holdings.csv) into cell **B6**.
+5. **Open 📊 Dashboard.** Your total, P&L, Theme Radar and guardrails are already live.
+
+Like it? Clear the sample rows and load your real holdings with the steps below.
+
+## 🚀 Start in 10 minutes (your real portfolio)
 
 > [!IMPORTANT]
 > **McQueen is a Google Sheets tracker. It does not work in Microsoft Excel, LibreOffice or Numbers.**
@@ -146,7 +161,7 @@ You never type your portfolio by hand. **An AI reads your broker reports and fil
 1. **Download your holdings report** from each broker. Exact clicks for every broker: [`docs/brokers/`](docs/brokers/README.md).
    💡 Pro move: one **CAS** statement from NSDL or CDSL lists every demat account and fund you own ([guide](docs/brokers/india/cas-all-brokers.md)).
 2. **Clean the reports.** Delete PAN, client ID and account numbers ([what to remove](docs/PRIVACY.md)). The AI never needs them.
-3. **Optional, 2 minutes:** see a finished tracker first. Upload the [demo file](examples/Portfolio-Tracker-DEMO.xlsx) to Google Drive and open it with Google Sheets (fake holdings, real live prices).
+3. **Optional:** see a finished tracker first in the [live demo](https://docs.google.com/spreadsheets/d/1qLCuo97qQfcxHEOT8HBvd88k8IyJgzdVJ2J4Mlrl3VA/edit?usp=sharing).
 
 ### 📁 Path A: AI fills the file, then you open it in Google Sheets
 
@@ -156,7 +171,7 @@ You never type your portfolio by hand. **An AI reads your broker reports and fil
 4. **Upload that filled file to Google Drive:** go to [drive.google.com](https://drive.google.com) (your own account) > **New > File upload**.
 5. **Right-click it > Open with > Google Sheets**, then **File > Save as Google Sheets**. This is your private, live tracker. Delete the uploaded `.xlsx` afterwards.
 6. **File > Settings > Time zone:** pick your city.
-7. Open 📊 **Dashboard**. Prices load in a few seconds. The ✅ Data Checks panel should be all 🟢, and your total should match your apps within about 1%.
+7. Open 📊 **Dashboard**. Prices load in a few seconds. If Google shows **Allow access**, click it once so headlines and fund NAVs can load. The ✅ Data Checks panel should be all 🟢, and your total should match your apps within about 1%.
 
 From now on, just **open the Google Sheet whenever you want**: prices move by themselves. After you buy or sell, update the rows (repeat Path A with fresh reports, or switch to Path B).
 
@@ -166,7 +181,7 @@ From now on, just **open the Google Sheet whenever you want**: prices move by th
 
 This is how McQueen was built and is used day to day: the AI reads and edits the live sheet for you.
 
-1. **Put the empty template in Google Sheets:** upload [`Portfolio-Tracker-Template.xlsx`](template/Portfolio-Tracker-Template.xlsx) to [drive.google.com](https://drive.google.com) > right-click > **Open with > Google Sheets** > **File > Save as Google Sheets**. Set **File > Settings > Time zone**.
+1. **Put the empty template in Google Sheets:** click [**Make a copy**](https://docs.google.com/spreadsheets/d/1Yg-qTU28vMX_jQ9idghsXF6he0RfWIFbQ49vFlhzU-0/copy) (or upload [`Portfolio-Tracker-Template.xlsx`](template/Portfolio-Tracker-Template.xlsx) to Drive and open it with Google Sheets). Click **Allow access** if Google asks. Set **File > Settings > Time zone**.
 2. **Connect Google Sheets to your AI.** In your AI app's connector or integrations settings, add **Google Sheets** or **Google Drive**. AIs that support MCP (Claude and others) can also use a Google Sheets MCP server. Sign in with the same Google account that owns the tracker.
 3. **Start a chat**, attach your cleaned reports, and paste the **"Path B" prompt** from [`AI_INSTRUCTIONS.md`](AI_INSTRUCTIONS.md#0-copy-paste-prompts-for-the-person), with your sheet's link. The AI writes your rows straight into the sheet, reads the Dashboard back and shows you the checks.
 4. **Keep using it.** Ask in plain words, any time:
@@ -226,7 +241,9 @@ tests/                     fake broker files for testing
 ## 🛣️ Roadmap
 
 Planned, with your help:
-- [ ] One-click "Make a copy" link for the template
+- [x] One-click "Make a copy" link for the template (v1.1)
+- [x] Live mutual fund NAVs from AMFI (v1.1)
+- [ ] Automatic fund look-through from monthly factsheets
 - [ ] More broker guides: Kotak Neo, HDFC Sky, 5paisa, Paytm Money, Motilal Oswal
 - [ ] FDs, EPF, PPF, NPS and gold bonds as first-class asset types
 - [ ] Monthly health-check report template written by your AI
@@ -241,8 +258,10 @@ The fastest way to help thousands of investors is a **broker guide** or a **colu
 ## ⚠️ Honest limits
 
 - Google Sheets only. Excel, LibreOffice and Numbers cannot run it (Excel shows a repair warning and empties the Dashboard).
-- Google Finance prices can lag by up to 20 minutes, and a few small or SME stocks have no Google price: use the `manual_price` column for those.
-- Google Finance can lag up to 20 minutes and does not price Indian mutual funds, most bonds or unlisted shares (type those in Manual price).
+- Google Finance prices can lag by up to 20 minutes, and a few small or SME stocks have no Google price: use the Manual price column for those.
+- Indian mutual fund NAVs come from AMFI once a day (after the market closes) and need the fund's ISIN. Bonds, FDs and unlisted shares still need a Manual price.
+- Fund look-through uses the holdings you list from the fund's factsheet. It is not automatic yet.
+- Google asks you to click **Allow access** once in each new copy before headlines and fund NAVs load.
 - Broker menus change. Every guide shows when it was checked and links the broker's help page.
 
 ## Disclaimer

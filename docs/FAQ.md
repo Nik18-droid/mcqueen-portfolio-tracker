@@ -50,3 +50,20 @@ Live prices. GOOGLEFINANCE updates prices and currency rates by itself, which on
 
 **Is my data safe?**
 The sheet lives in your own Google Drive, private by default. It has no scripts or add-ins, and its live formulas only fetch public data. Read docs/PRIVACY.md before sharing any report with an AI.
+
+
+### Google shows a yellow bar: "Warning: some formulas are trying to send and receive data from external parties"
+
+Click **Allow access** once. Google shows this in every new copy of a sheet that reads public web data. McQueen uses it to **fetch** headlines (IMPORTFEED) and mutual fund NAVs from AMFI's public file (IMPORTDATA, fixed address only). Nothing from your sheet is sent: the addresses are typed in full and never include your cells. `scripts/verify_file_safety.py` checks exactly this. Until you click it, headlines show a link instead and funds use your cost price.
+
+### Do mutual funds update live?
+
+Yes, once a day. Put the fund's ISIN (starts with INF, printed on your CAS and on the fund house page) in the ISIN column. The NAV comes from AMFI's free daily file after the market closes. No ISIN? Type the NAV in Manual price.
+
+### I hold HDFC Bank directly and through a flexi cap fund. Does McQueen see the overlap?
+
+Yes, if you list the fund's top holdings in the 🔍 Look-Through tab (copy them from the fund's monthly factsheet, or ask your AI to). McQueen then adds your direct holding and your share through every fund, and both the single-stock cap and Theme Radar use the total. It is not automatic yet: you update the list when the factsheet changes.
+
+### How does Theme Radar count themes?
+
+It adds up the value of every holding by the Theme label you typed, plus the fund slices from 🔍 Look-Through. Holdings tagged `Core` (broad index and flexi cap funds) are shown but left out of the theme cap, because they are diversified on purpose.
